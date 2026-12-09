@@ -1,5 +1,5 @@
 // هر بار که آپدیت جدیدی منتشر می‌کنید، فقط همین عدد را زیاد کنید
-const CACHE_VERSION = 'v15.18';
+const CACHE_VERSION = 'v15.25';
 const CACHE_NAME = `niyat-ramal-${CACHE_VERSION}`;
 
 const PRECACHE_URLS = [
@@ -9,6 +9,9 @@ const PRECACHE_URLS = [
   './rasael.html',
   './abdah-ext.js',
   './saad.js',
+  './i18n.js',
+  './lang/ar.js',
+  './lang/ar.verdicts.js',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',

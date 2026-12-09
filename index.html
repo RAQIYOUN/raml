@@ -19,6 +19,7 @@
 
 <!-- وب‌اپلیکیشن قابل‌نصب (PWA) -->
 <link rel="manifest" href="manifest.json">
+<script src="i18n.js" defer></script>
 <meta name="theme-color" content="#14213d">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -209,10 +210,18 @@ textarea:focus, input:focus, select:focus{ outline:2px solid var(--gold); outlin
 
 /* ---------- انتخاب نیت ---------- */
 .topic-grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(168px, 1fr)); gap:10px; }
+.topic-grid.grouped{ display:block; }
+.topic-cat{ margin:0 0 12px; padding:12px 13px 13px; background:var(--bg-2); border:1px solid var(--line-2); border-radius:16px; }
+.topic-cat:last-child{ margin-bottom:0; }
+.topic-cat-h{ display:flex; align-items:center; gap:7px; margin:0 2px 11px; font-weight:800; font-size:12.5px; letter-spacing:.2px; color:var(--ink-2); }
+.topic-cat-h .tch-ico{ font-size:15px; flex:none; }
+.topic-cat-h::after{ content:''; flex:1; height:1px; background:linear-gradient(90deg, var(--line), transparent); margin-right:4px; }
+.topic-cat-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:10px; }
+.topic-cat .topic-card{ background:var(--surface); }
 .topic-card{
     position:relative; text-align:right; cursor:pointer;
     background:var(--surface-2); border:1.5px solid var(--line); border-radius:14px;
-    padding:12px 12px 11px; display:flex; gap:10px; align-items:flex-start;
+    padding:12px 12px 11px; display:flex; gap:10px; align-items:center;
     transition:border-color .15s, background .15s, transform .12s, box-shadow .15s; color:var(--ink);
 }
 .topic-card:hover{ border-color:var(--gold-2); transform:translateY(-1px); }
@@ -224,8 +233,12 @@ textarea:focus, input:focus, select:focus{ outline:2px solid var(--gold); outlin
     content:'✓'; position:absolute; top:8px; left:10px; width:20px; height:20px; border-radius:50%;
     background:var(--gold); color:#fff; font-size:12px; font-weight:900; display:grid; place-items:center; line-height:1;
 }
-.sub-opts{ margin-top:14px; padding:12px 14px; border-radius:14px; background:var(--gold-soft); border:1px dashed var(--gold-2); display:none; }
+.sub-opts{ margin-top:14px; padding:13px 15px 14px; border-radius:14px; background:var(--gold-soft); border:1.5px solid var(--gold-2); display:none; }
 .sub-opts.show{ display:block; animation:fadeUp .25s ease both; }
+.sub-opts.flash{ animation:fadeUp .25s ease both, soPulse 1.3s ease 1; }
+.sub-opts .so-hd{ display:flex; align-items:center; gap:7px; font-weight:800; font-size:13.5px; color:var(--gold); margin-bottom:10px; }
+.sub-opts .so-hd .so-step{ flex:none; font-size:15px; line-height:1; }
+@keyframes soPulse{ 0%{ box-shadow:0 0 0 0 color-mix(in srgb, var(--gold) 50%, transparent); } 70%{ box-shadow:0 0 0 12px transparent; } 100%{ box-shadow:0 0 0 0 transparent; } }
 .seg{ display:flex; flex-wrap:wrap; gap:6px; }
 .seg button{
     border:1px solid var(--line); background:var(--surface); color:var(--ink); border-radius:999px;
@@ -719,6 +732,14 @@ table.tbl{ width:100%; border-collapse:collapse; font-size:13.5px; line-height:1
 /* ---------- پاسخ به پرسش‌ها (دانیال و شجره و ثمره) ---------- */
 #extCard h2{ margin:0 0 4px; font-size:18px; font-weight:900; }
 #extCard .ext-sub{ margin:0 0 10px; color:var(--muted); font-size:13px; }
+.ext-collapse > summary{ list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:4px 2px; }
+.ext-collapse > summary::-webkit-details-marker{ display:none; }
+.ext-collapse > summary .ext-sum-t{ font-size:18px; font-weight:900; color:var(--ink); }
+.ext-collapse > summary .ext-sum-t::before{ content:'▾'; display:inline-block; margin-left:7px; color:var(--gold); transition:transform .2s; }
+.ext-collapse:not([open]) > summary .ext-sum-t::before{ transform:rotate(-90deg); }
+.ext-collapse > summary .ext-count{ font-size:12px; font-weight:800; color:var(--gold); background:var(--gold-soft); border:1px solid var(--gold-2); border-radius:999px; padding:3px 10px; flex:none; }
+.ext-collapse > summary:hover .ext-sum-t{ color:var(--gold); }
+.ext-collapse .ext-body{ margin-top:10px; }
 .ext-topics{ display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 10px; }
 .ext-topics button{ border:1px solid var(--line-2); background:var(--surface); color:var(--ink); border-radius:999px; padding:5px 12px; font:inherit; font-size:13px; cursor:pointer; }
 .ext-topics button[aria-pressed="true"]{ background:var(--brand); color:var(--bg); border-color:var(--brand); }
@@ -740,6 +761,8 @@ footer strong{ color:var(--ink-2); }
     main{ padding:16px 12px 30px; }
     .panel{ padding:16px 14px; }
     .topic-grid{ grid-template-columns:1fr 1fr; gap:8px; }
+    .topic-cat-grid{ grid-template-columns:1fr 1fr; gap:8px; }
+    .topic-cat{ margin-bottom:14px; }
     .topic-card{ padding:10px 10px; flex-direction:column; gap:4px; }
     .topic-card .tc-d{ font-size:11px; }
     .mothers-grid{ gap:6px; }
@@ -827,7 +850,7 @@ img, svg{ -webkit-user-drag:none; user-drag:none; pointer-events:none; }
         <div class="sub-opts" id="subOpts"></div>
         <div class="niyat-row">
             <label class="label" for="niyatInput">متن نیت (اختیاری):</label>
-            <textarea id="niyatInput" placeholder="مثلاً: آیا بیماری مادرم زود خوب می‌شود؟"></textarea>
+            <textarea id="niyatInput" placeholder="نیت را به زبان خودتان بنویسید؛ مثلاً: در کنکور قبول می‌شوم؟ / این وام را بگیرم؟ / ویزایم می‌آید؟"></textarea>
             <div class="topic-hint" id="topicHint"></div>
         </div>
     </div>
@@ -887,14 +910,13 @@ img, svg{ -webkit-user-drag:none; user-drag:none; pointer-events:none; }
 
         <nav class="res-nav" aria-label="بخش‌های نتیجه">
             <a href="#tafsirCard">🔎 تفسیر</a>
-            <a href="#extCard">📜 پاسخ به پرسش‌ها</a>
             <a href="#zahirAnchor">🔷 ظاهر رمل</a>
             <a href="#zhPathBox">🧭 ضمیر و حکم</a>
             <a href="#batinAnchor">🔮 باطن رمل</a>
+            <a href="#extCard">📜 پاسخ به پرسش‌ها</a>
         </nav>
 
         <div class="panel anchor" id="tafsirCard"></div>
-        <div class="panel anchor" id="extCard" style="display:none;"></div>
 
         <div class="anchor" id="zahirAnchor">
             <div class="shield-section-title"><span class="zahir-tag">🔷 ظاهر رمل</span><small>روی هر خانه بزنید تا جزئیاتش باز شود</small></div>
@@ -930,6 +952,8 @@ img, svg{ -webkit-user-drag:none; user-drag:none; pointer-events:none; }
                 <div class="shield" id="batinShield"></div>
             </div>
         </div>
+
+        <div class="panel anchor" id="extCard" style="display:none;"></div>
     </div>
 </section>
 
@@ -1029,7 +1053,7 @@ img, svg{ -webkit-user-drag:none; user-drag:none; pointer-events:none; }
 
 <footer>
     <p style="margin:0;">&copy; ۲۰۲۵ نیت‌رمل — بر پایه‌ی دایره‌ی ابدح، تدوین: <strong>محمود خاوری</strong> (گروه آموزشی راقیون) · <a href="https://raqiyoun.github.io/ABDAH/" target="_blank" rel="noopener">دایره‌ی ابدح و منسوبات آن</a></p>
-    <p style="margin:4px 0 0;font-size:11px;opacity:.7;">نسخه <span class="app-ver">v15.18</span></p>
+    <p style="margin:4px 0 0;font-size:11px;opacity:.7;">نسخه <span class="app-ver">v16.1</span></p>
 </footer>
 
 <script src="abdah-ext.js"></script>
@@ -2411,7 +2435,7 @@ function renderShield(){
    پرسش‌های کتاب: رساله‌ی دانیال و شجره و ثمره (افزونه‌ی abdah-ext.js).
    این بخش فقط از زایچه‌ی ظاهر حساب می‌کند و قاعده‌های تفسیر صفحه را تغییر نمی‌دهد.
    ====================================================================== */
-let extTopic = null, extQ = null;
+let extTopic = null, extQ = null, extOpen = false;
 function extAnswer(i){
     let items; try { items = window.ABDAH_EXT.run(currentCast.housesRows, i); } catch(e){ console.error(e); items = [{ t: 'در محاسبه‌ی این پرسش خطایی پیش آمد.', houses: [], tone: 'bad' }]; }
     const q = window.ABDAH_EXT.q(i);
@@ -2424,13 +2448,18 @@ function renderExt(){
     if(!extTopic) extTopic = T[0].id;
     const t = T.find(x => x.id === extTopic);
     box.style.display = '';
-    box.innerHTML = `<h2>📜 پاسخ به پرسش‌ها</h2><p class="ext-sub">پرسش‌های آماده (دانستنی‌های شکل‌ها، دانیال، شجره و ثمره و مثلثات) که از همین رملی که زدید حساب می‌شوند. موضوع را انتخاب کنید و روی پرسش بزنید تا پاسخ را ببینید.</p>
-        <div class="ext-topics">${T.map(x => `<button type="button" data-ext-tp="${x.id}" aria-pressed="${x.id === extTopic}">${x.ico} ${x.t}</button>`).join('')}</div>
+    const count = T.reduce((n, x) => n + x.s.reduce((k, [, ids]) => k + ids.length, 0), 0);
+    const inner = `<p class="ext-sub">${window.t('پرسش‌های آماده (دانستنی‌های شکل‌ها، دانیال، شجره و ثمره و مثلثات) که از همین رملی که زدید حساب می‌شوند. موضوع را انتخاب کنید و روی پرسش بزنید تا پاسخ را ببینید.')}</p>
+        <div class="ext-topics">${T.map(x => `<button type="button" data-ext-tp="${x.id}" aria-pressed="${x.id === extTopic}">${x.ico} ${window.t(x.t)}</button>`).join('')}</div>
         ${t.s.map(([st, ids]) => `<div class="ext-sec"><h4>${st}</h4>${ids.map(i => `<div class="ext-q"><button type="button" data-ext-q="${i}" aria-expanded="${extQ === i}"><span>${window.ABDAH_EXT.q(i).q}</span><span aria-hidden="true">${extQ === i ? '−' : '+'}</span></button>${extQ === i ? `<div class="ext-ans">${extAnswer(i)}</div>` : ''}</div>`).join('')}</div>`).join('')}`;
+    box.innerHTML = `<details class="ext-collapse"${extOpen ? ' open' : ''}>
+        <summary data-ext-toggle><span class="ext-sum-t">${window.t('📜 پاسخ به پرسش‌ها')}</span><span class="ext-count">${faDigits(count)} ${window.t('پرسش آماده')}</span></summary>
+        <div class="ext-body">${inner}</div></details>`;
 }
 document.addEventListener('click', e => {
-    const a = e.target.closest('[data-ext-tp]'); if(a){ extTopic = a.dataset.extTp; extQ = null; renderExt(); return; }
-    const b = e.target.closest('[data-ext-q]'); if(b){ const i = Number(b.dataset.extQ); extQ = extQ === i ? null : i; renderExt(); }
+    const tg = e.target.closest('[data-ext-toggle]'); if(tg){ e.preventDefault(); extOpen = !extOpen; renderExt(); return; }
+    const a = e.target.closest('[data-ext-tp]'); if(a){ extTopic = a.dataset.extTp; extQ = null; extOpen = true; renderExt(); return; }
+    const b = e.target.closest('[data-ext-q]'); if(b){ const i = Number(b.dataset.extQ); extQ = extQ === i ? null : i; extOpen = true; renderExt(); }
 });
 
 function renderBatinShield(){
@@ -2863,7 +2892,7 @@ function interpGeneral(mode){
     const res = { verdicts: [], sections: [], book: [15, 16] };
     const yn = yesNoSummary(mode === 'do' ? 'do' : 'yes');
     res.verdicts.push(yn.head);
-    res.sections.push(section('🧾', mode === 'do' ? 'انجام بدهم یا نه؟ نشانه‌ها' : 'بله یا نه؟ نشانه‌ها', yn.items, { tag: 'هر نشانه یک رأی' }));
+    res.sections.push(section('🧾', mode === 'do' ? 'انجام بدهم یا نه؟ نشانه‌ها' : 'بله یا نه؟ نشانه‌ها', yn.items, { tag: 'از قوی‌ترین نشانه به ضعیف‌ترین؛ نشانه‌های قوی‌تر معتبرترند' }));
     const j = shapeForHouse(14).shape;
     res.verdicts.push(it(`شکل قاضی (خانه‌ی ۱۵): «${j.shape}» — ${j.fortune}`, [15], fortuneTone(j.fortune)));
 
@@ -3263,6 +3292,105 @@ function interpTravel(){
     return res;
 }
 
+/* ======================== موضوع‌های مفصلِ امروزی ======================== */
+/* حکم «رفتن/فروش/جدایی» (انفصال): خارج = انجام می‌شود */
+function fesalJudge(name){
+    const st = stateOfName(name), f = fortuneOfName(name);
+    if(st === 'خارج') return { yes: true, t: f === 'نحس' ? 'انجام می‌شود ولی به سختی' : 'به‌آسانی انجام می‌شود (خروج)' };
+    if(st === 'داخل') return { yes: false, t: 'انجام نمی‌شود؛ ماندگار و متصل می‌ماند (دخول)' };
+    if(st === 'منقلب') return { yes: null, t: 'انجام می‌شود ولی دوباره برمی‌گردد یا تکرار می‌شود' };
+    return { yes: null, t: f === 'سعد' ? 'پس از توقف انجام می‌شود' : 'در توقف و وقفه می‌ماند' };
+}
+const timeUnitOf = n => timeKindOf(SH(n)) || 'نامعلوم';
+const toneOfYes = y => y === true ? 'good' : y === false ? 'bad' : 'mid';
+
+/* مهاجرت و ویزا — خانه‌های ۹ (سفر دور)، ۷ (مقصد)، ۱۰ (مجوز/دولت)، ۱۱ (امید)، ۸ و ۱۲ (خطر و مانع) */
+function interpMigrate(){
+    const res = { verdicts: [], sections: [], book: [9, 7] };
+    const go = fesalJudge(SH(9));
+    res.verdicts.push(it(`<b>آیا سفر/مهاجرت انجام می‌شود؟</b> خانه‌ی ۹ (سفر دور) «${SH(9)}» (${stateOfName(SH(9))}): ${go.t}.`, [9], toneOfYes(go.yes)));
+    const visa = stateHosul(SH(10));
+    res.verdicts.push(it(`<b>ویزا، پذیرش و مجوز:</b> خانه‌ی ۱۰ (دولت و مجوز و سفارت) «${SH(10)}» ← ${visa.txt}.`, [10], toneOfYes(visa.yes)));
+    res.verdicts.push(it(`<b>امید و بختِ کار:</b> خانه‌ی ۱۱ «${SH(11)}» — ${fortuneOfHouse(11)}.`, [11], fortuneTone(fortuneOfHouse(11))));
+    res.verdicts.push(it(`<b>وضع در مقصد:</b> خانه‌ی ۷ (مقصدِ مسافر) «${SH(7)}» — ${fortuneOfHouse(7)}؛ و کار و جایگاه آنجا از خانه‌ی ۱۰ «${SH(10)}» — ${fortuneOfHouse(10)}.`, [7, 10], fortuneTone(fortuneOfHouse(7))));
+    const back = stateOfName(SH(7));
+    const backTxt = back === 'منقلب' ? 'برمی‌گردد؛ اقامت ناپایدار است' : back === 'ثابت' ? 'می‌ماند ولی کارش کند پیش می‌رود' : back === 'خارج' ? 'ماندگار می‌شود و به‌این‌زودی برنمی‌گردد' : 'زود برمی‌گردد';
+    res.verdicts.push(it(`<b>ماندن یا بازگشت:</b> از حالت خانه‌ی ۷ («${SH(7)}» ${back}): ${backTxt}.`, [7], back === 'خارج' ? 'good' : 'mid'));
+    res.verdicts.push(it(`<b>زمان:</b> از عنصرِ شکل خانه‌ی ۹ («${SH(9)}») واحدِ زمان «${timeUnitOf(9)}» است.`, [9], 'info'));
+    const d = [];
+    if(fortuneOfHouse(8) === 'نحس') d.push(it(`خانه‌ی ۸ (خطر) «${SH(8)}» نحس: در راه یا آنجا خطر و هزینه‌ی سنگین.`, [8], 'bad'));
+    if(fortuneOfHouse(12) === 'نحس') d.push(it(`خانه‌ی ۱۲ (مانع و زندان) «${SH(12)}» نحس: ردِ ویزا، گیرِ قانونی یا دشمن در کار است.`, [12], 'bad'));
+    if(['جماعت', 'اجتماع'].includes(SH(9))) d.push(it('جماعت یا اجتماع در خانه‌ی ۹: کار معطل و پرتوقف است.', [9], 'mid'));
+    if(d.length) res.sections.push(section('⚠️', 'خطرها و موانع', d));
+    return res;
+}
+
+/* کسب‌وکار و استارتاپ — ۱×۱۰×۱۱ (راه‌افتادن)، ۲ (درآمد)، ۷ (شریک)، ۱۲/۸ (مانع) */
+function interpStartup(){
+    const res = { verdicts: [], sections: [], book: [10, 2] };
+    const p = mulShapes(SH(1), SH(10), SH(11)), st = stateOfName(p), f = fortuneOfName(p);
+    const T = { 'داخل': f === 'نحس' ? ['می‌گیرد ولی به دشواری و با تأخیر', 'mid'] : ['می‌گیرد و راه می‌افتد، به‌آسانی', 'good'],
+        'خارج': ['نمی‌گیرد یا خودش کنار می‌کشد', 'bad'],
+        'منقلب': f === 'نحس' ? ['بالا و پایین می‌شود و در آخر نمی‌گیرد', 'bad'] : ['بالا و پایین می‌شود ولی در آخر می‌گیرد', 'mid'],
+        'ثابت': f === 'سعد' ? ['پس از توقف و صبر می‌گیرد', 'mid'] : ['راکد و متوقف می‌ماند', 'bad'] };
+    const v = T[st];
+    res.verdicts.push(it(`<b>آیا راه می‌افتد؟</b> ۱ × ۱۰ × ۱۱ = «${p}» (${f}، ${st}) ← ${v[0]}.`, [1, 10, 11], v[1]));
+    const income = stateHosul(SH(2));
+    res.verdicts.push(it(`<b>درآمد و سود:</b> خانه‌ی ۲ (مال و درآمد) «${SH(2)}» ← ${income.txt}؛ و سود از خانه‌ی ۱۱ «${SH(11)}» — ${fortuneOfHouse(11)}.`, [2, 11], toneOfYes(income.yes)));
+    const partner = fortuneOfHouse(7);
+    const pTxt = ['عتبه الخارج', 'قبض الخارج'].includes(SH(7)) ? 'شریک به جدایی و اختلاف می‌کشد؛ احتیاط کن' : partner === 'سعد' ? 'شریک خوب و سودمند است' : partner === 'نحس' ? 'شریک به ضرر یا دردسر است' : 'شراکت میانه است';
+    res.verdicts.push(it(`<b>شریک و شراکت:</b> خانه‌ی ۷ «${SH(7)}» (${partner}، ${stateOfName(SH(7))}): ${pTxt}.`, [7], fortuneTone(partner)));
+    res.verdicts.push(it(`<b>زمان راه‌افتادن:</b> از شکل خانه‌ی ۱۰ («${SH(10)}») واحدِ زمان «${timeUnitOf(10)}» است.`, [10], 'info'));
+    const o = [];
+    if(fortuneOfHouse(12) === 'نحس') o.push(it(`خانه‌ی ۱۲ (دشمن و مانع) «${SH(12)}» نحس: رقیب یا مانع و گیرِ مجوز.`, [12], 'bad'));
+    if(fortuneOfHouse(8) === 'نحس') o.push(it(`خانه‌ی ۸ (ضرر و قرض) «${SH(8)}» نحس: خطرِ ضرر و بدهی.`, [8], 'bad'));
+    [1, 4, 10].forEach(n => { if(['جماعت', 'اجتماع'].includes(SH(n))) o.push(it(`${SH(n)} در خانه‌ی ${fa(n)}: کار با توقف و کندی پیش می‌رود.`, [n], 'mid')); });
+    if(o.length) res.sections.push(section('⚠️', 'موانع و ریسک', o));
+    res.verdicts.push(it(`<b>عاقبتِ کار:</b> خانه‌ی ۱۶ (عاقبت) «${SH(16)}» — ${fortuneOfHouse(16)}.`, [16], fortuneTone(fortuneOfHouse(16))));
+    return res;
+}
+
+/* خرید و فروش ملک و خانه — خانه‌ی ۴ (ملک)، ۷ (گرانی/ارزانی)، ۸ (قرض) */
+function interpProperty(){
+    const res = { verdicts: [], sections: [], book: [4] };
+    const buy = stateHosul(SH(4));
+    res.verdicts.push(it(`<b>برای خرید</b> (خرید = اتصال): خانه‌ی ۴ (ملک و خانه) «${SH(4)}» ← ${buy.txt}.`, [4], toneOfYes(buy.yes)));
+    const sell = fesalJudge(SH(4));
+    res.verdicts.push(it(`<b>برای فروش</b> (فروش = انفصال): «${SH(4)}» (${stateOfName(SH(4))}): ${sell.t}.`, [4], toneOfYes(sell.yes)));
+    const f4 = fortuneOfHouse(4);
+    res.verdicts.push(it(`<b>ارزش و برکتِ ملک:</b> خانه‌ی ۴ ${f4}${f4 === 'سعد' ? ' ← ملکِ باارزش و پربرکت؛ قیمت رو به بالا' : f4 === 'نحس' ? ' ← عیب یا افتِ ارزش؛ قیمت رو به پایین' : ' ← میانه'}.`, [4], fortuneTone(f4)));
+    const price = fortuneOfHouse(7);
+    res.verdicts.push(it(`<b>گرانی یا ارزانیِ بازار:</b> خانه‌ی ۷ (ارزانی و گرانی) «${SH(7)}» — ${price}${price === 'سعد' ? ' (بازار رو به گرانی)' : price === 'نحس' ? ' (بازار رو به ارزانی/کسادی)' : ''}.`, [7], fortuneTone(price)));
+    res.verdicts.push(it(`<b>زمان معامله:</b> از شکل خانه‌ی ۴ («${SH(4)}») واحدِ زمان «${timeUnitOf(4)}» است.`, [4], 'info'));
+    const prob = [];
+    if(['عتبه الخارج', 'قبض الخارج'].includes(SH(4))) prob.push(it(`«${SH(4)}» در خانه‌ی ۴: مشکل در سند یا معامله و احتمال به‌هم‌خوردن.`, [4], 'bad'));
+    if(fortuneOfHouse(8) === 'نحس') prob.push(it(`خانه‌ی ۸ (قرض و خطر) «${SH(8)}» نحس: بدهی، رهن یا دردسرِ مالی در این ملک.`, [8], 'bad'));
+    if(prob.length) res.sections.push(section('⚠️', 'عیب‌ها و موانع', prob));
+    const b4 = shapeForHouseBatin(3).shape;
+    res.verdicts.push(it(`<b>عاقبتِ ملک:</b> خانه‌ی ۴ خودش خانه‌ی عاقبت است؛ باطنش «${b4.shape}» — ${b4.fortune}.`, ['b4'], fortuneTone(b4.fortune)));
+    return res;
+}
+
+/* سرمایه‌گذاری: بورس، طلا، ارز — خانه‌های ۲ (مال)، ۱۱ (سود)، ۸ (ضرر) */
+function interpInvest(){
+    const res = { verdicts: [], sections: [], book: [2, 11] };
+    const profit = stateHosul(SH(2));
+    res.verdicts.push(it(`<b>سود یا زیان؟</b> خانه‌ی ۲ (مال) «${SH(2)}» ← ${profit.txt}.`, [2], toneOfYes(profit.yes)));
+    const gain = fortuneOfHouse(11);
+    res.verdicts.push(it(`<b>سودِ سرمایه:</b> خانه‌ی ۱۱ (سود و بخت) «${SH(11)}» (${gain}، ${stateOfName(SH(11))})${gain === 'سعد' ? ' ← رو به سود' : gain === 'نحس' ? ' ← رو به زیان' : ''}.`, [11], fortuneTone(gain)));
+    const vol = [2, 11, 8].filter(n => stateOfName(SH(n)) === 'منقلب');
+    if(vol.length) res.verdicts.push(it(`<b>نوسان:</b> شکل‌های منقلب در خانه‌های ${vol.map(fa).join('، ')}: بازار پرنوسان است؛ سود و زیان رفت‌وآمد دارد.`, vol, 'mid'));
+    const enter = stateOfName(SH(2));
+    const eTxt = enter === 'داخل' ? 'حالا وارد شو؛ مال وارد می‌شود' : enter === 'خارج' ? 'وارد نشو؛ مال بیرون می‌رود' : enter === 'ثابت' ? 'صبر کن؛ فعلاً راکد است' : 'با احتیاط و کم وارد شو؛ نوسانی است';
+    res.verdicts.push(it(`<b>حالا بخرم یا صبر کنم؟</b> از حالت خانه‌ی ۲ («${SH(2)}» ${enter}): ${eTxt}.`, [2], enter === 'داخل' ? 'good' : enter === 'خارج' ? 'bad' : 'mid'));
+    res.verdicts.push(it(`<b>کی به سود می‌رسم؟</b> از شکل خانه‌ی ۱۱ («${SH(11)}») واحدِ زمان «${timeUnitOf(11)}» است.`, [11], 'info'));
+    const risk = [];
+    if(fortuneOfHouse(8) === 'نحس') risk.push(it(`خانه‌ی ۸ (ضرر و خطرِ مال) «${SH(8)}» نحس: ریسکِ ضرر بالاست؛ همه‌ی سرمایه را وارد نکن.`, [8], 'bad'));
+    if(['قبض الخارج', 'عتبه الخارج'].includes(SH(2))) risk.push(it(`«${SH(2)}» در خانه‌ی مال: مال از دست می‌رود یا گیر می‌افتد.`, [2], 'bad'));
+    if(risk.length) res.sections.push(section('⚠️', 'ریسک و هشدار', risk));
+    return res;
+}
+
 /* ======================== ۱۲) سایر موضوعات ======================== */
 function interpHouseOnly(n, bare){
     const res = { verdicts: [], sections: [], book: [n] };
@@ -3429,12 +3557,61 @@ function interpWhen(m){
     res.verdicts.push(numberRangeItem(m), pointsNumberItem());
     const tm = matlubTimingItems();
     res.sections.push(section('⏳', 'زمان از جای مطلوب', tm.length ? tm : [it('مطلوب حکم «طریق» است یا گرفته نمی‌شود؛ از این راه زمانی به دست نمی‌آید.', [15], 'mid')]));
+    res.sections.push(section('🗝️', 'روش لسان (ضرب خانه‌ی اول در خانه‌ی مقصود)', lesanItems(m), { tag: 'امهات روز، بنات ماه، ۹ تا ۱۶ سال' }));
     const s16 = shapeOfHouse(16), r16 = housesOfName(s16);
     res.sections.push(section('📅', 'روش شکل خانه‌ی ۱۶ (استخراج تاریخ)', [
         it(`شکل خانه‌ی ۱۶ «${s16}» است و در خانه‌های ${hList(r16)} آمده. هر جا در امهات بود روز، در بنات هفته، در متولدات ماه و در شواهد سال حساب کنید و عدد هر کدام را از جدول عدد (بزدح) بردارید و همه را جمع بزنید.`, r16, 'info')
     ]));
     return res;
 }
+
+/* ======================== روش لسان: تاریخ از ضرب خانه‌ی اول در خانه‌ی مقصود ======================== */
+const LESAN_TBL = [
+    ['زحل', ['انکیس', 'عقله'], ['۲۹ روز', '۵۰ ماه', '۲ سال']],
+    ['مشتری', ['لحیان', 'نصره الداخل'], ['۱۸ روز', '۱ ماه', '۱ سال']],
+    ['مریخ', ['حمره', 'نقی الخد'], ['۹ روز', '۱۵ روز', '۴۵ ماه']],
+    ['شمس', ['قبض الداخل', 'نصره الخارج'], ['۶ روز', '۱۰ روز', 'یک ماه']],
+    ['زهره', ['عتبه الداخل', 'فرح'], ['۶ روز', '۱۰ روز', 'یک ماه']],
+    ['عطارد', ['جماعت', 'اجتماع'], ['۶ روز', '۱۰ روز', 'یک ماه']],
+    ['قمر', ['بیاض', 'طریق'], ['۱۲ روز', '۲۰ روز', '۲۷ روز']],
+    ['رأس و ذنب', ['قبض الخارج', 'عتبه الخارج'], ['۴ روز', '۶ ماه', 'یک سال']]
+];
+const LESAN_MONTHS = [
+    [['انکیس', 'عقله'], ['رجب', 'شعبان']], [['قبض الداخل', 'نصره الخارج'], ['جمادی‌الآخر', 'صفر']], [['بیاض', 'طریق'], ['محرم', 'ذیقعده']],
+    [['انکیس', 'عتبه الخارج'], ['رجب']], [['لحیان', 'نصره الداخل'], ['رمضان', 'ذیقعده']], [['عتبه الداخل', 'فرح'], ['ربیع‌الاول', 'ربیع‌الآخر']],
+    [['قبض الخارج', 'عتبه الخارج'], ['شوال', 'رجب']], [['نصره الداخل', 'اجتماع'], ['ذیقعده']], [['حمره', 'نقی الخد'], ['شوال', 'جمادی‌الاول']],
+    [['جماعت', 'اجتماع'], ['ربیع‌الاول', 'ذیقعده']], [['قبض الخارج', 'حمره'], ['شوال']], [['جماعت', 'عتبه الداخل'], ['ربیع‌الاول']]
+];
+const lesanMonthsOf = n => [...new Set(LESAN_MONTHS.filter(r => r[0].includes(n)).flatMap(r => r[1]))];
+function lesanItems(m){
+    const a = shapeOfHouse(1), b = shapeOfHouse(m), L = mulShapes(a, b), at = housesOfName(L), out = [];
+    out.push(it(`خانه‌ی اول «${a}» × خانه‌ی مقصود (${fa(m)}) «${b}» = لسان «${L}».`, [1, m], 'info'));
+    const row = LESAN_TBL.find(r => r[1].includes(L));
+    if(!at.length){ out.push(it(`«${L}» در زایچه نیامده؛ از این راه واحد زمان معلوم نمی‌شود.`, [], 'mid')); }
+    else {
+        const h = at[0], u = h <= 4 ? 0 : h <= 8 ? 1 : 2, un = ['روز', 'ماه', 'سال'][u];
+        out.push(it(`لسان در خانه‌ی ${fa(h)} آمده (${h <= 4 ? 'امهات' : h <= 8 ? 'بنات' : 'خانه‌های ۹ تا ۱۶'}) ← از <b>${un}</b> خبر می‌دهد.${at.length > 1 ? ` (در خانه‌های ${at.map(fa).join('، ')} آمده؛ نخستین گرفته شد.)` : ''}`, at, 'info'));
+        if(row) out.push(it(`«${L}» از شکل‌های ${row[0]} است؛ در جدول تاریخ برای ${un}: <b>${row[2][u]}</b>.`, at, 'good'));
+    }
+    const mo = lesanMonthsOf(L);
+    if(mo.length) out.push(it(`ماه قمری «${L}»: ${mo.join('، ')}.`, [], 'info'));
+    return out;
+}
+
+/* پرسش‌های افزوده (abdah-ext) در کارت‌های موضوع */
+function extItems(key){
+    const E = window.ABDAH_EXT; if(!E || !E.idx || E.idx[key] == null || !currentCast) return null;
+    try { return E.run(currentCast.housesRows, E.idx[key]).map(x => it(x.t, x.houses || [], x.tone || 'info')); } catch(e){ console.error(e); return null; }
+}
+function extQuestion(key, ico, title){
+    const items = extItems(key), q = window.ABDAH_EXT && window.ABDAH_EXT.q(window.ABDAH_EXT.idx[key]);
+    const res = { verdicts: [], sections: [], book: [] };
+    if(!items){ res.verdicts.push(it('این پرسش در دسترس نیست.', [], 'mid')); return res; }
+    res.verdicts.push(...items);
+    if(q && q.rule) res.sections.push(section('📖', 'قاعده', [it(q.rule, [], 'info')]));
+    return res;
+}
+function withExt(res, key, ico, title){ const items = extItems(key); if(items) res.sections.push(section(ico, title, items)); return res; }
 
 /* ======================== زمان، مقدار، عدد و جهت (نیت جمع) ======================== */
 function interpAmount(kind){
@@ -4405,13 +4582,18 @@ function bazdahJudge(q){
     const hk = parts.reduce((a, b) => mulShapes(a, b));
     return { s, m, where, hk, ...stateHosul(hk), houses: z };
 }
-function voteItem(label, yes, txt, hs){
+function voteItem(label, yes, txt, hs, w = 2){
     const mark = yes === true ? '✅' : yes === false ? '❌' : '⏸️';
-    return it(`${mark} <b>${label}</b>: ${txt}`, hs, yes === true ? 'good' : yes === false ? 'bad' : 'mid');
+    const str = w >= 3 ? 'قوی' : w === 2 ? 'متوسط' : 'ضعیف';
+    const col = w >= 3 ? 'var(--gold)' : w === 2 ? 'var(--ink-2)' : 'var(--muted)';
+    const badge = `<span style="font-size:11px;font-weight:800;border:1px solid ${col};color:${col};border-radius:6px;padding:0 5px;margin-inline-start:4px;white-space:nowrap">احتمال ${str}</span>`;
+    return it(`${mark} <b>${label}</b>${badge}: ${txt}`, hs, yes === true ? 'good' : yes === false ? 'bad' : 'mid');
 }
 function yesNoSummary(mode){
     const votes = [];
-    const add = (label, yes, txt, hs) => votes.push({ yes, item: voteItem(label, yes, txt, hs) });
+    const VOTE_W = { 'قاضی (۱۵)': 3, 'سیر نقطه (ابدح)': 3, 'استحاله‌ی نقطه‌ی حکم': 2, 'مطلوب و آینه‌ی رمل (۱۴)': 2, 'نظر طالب و مطلوب': 2, 'طالع (۱)': 2, 'عاقبت (۱۶)': 2, 'لسان‌الامر و عاقبت (۱۶)': 1, 'امید (۱۱)': 1, 'روش بزدح': 1, 'پایان کار (۱۰)': 1 };
+    const voteW = label => VOTE_W[label] != null ? VOTE_W[label] : 2;
+    const add = (label, yes, txt, hs) => { const w = voteW(label); votes.push({ yes, w, item: voteItem(label, yes, txt, hs, w) }); };
     if(mode === 'do'){
         [[1, 'طالع (۱)'], [14, 'مطلوب و آینه‌ی رمل (۱۴)'], [15, 'قاضی (۱۵)'], [16, 'عاقبت (۱۶)'], [10, 'پایان کار (۱۰)']].forEach(([n, l]) => {
             const f = fortuneOfHouse(n);
@@ -4443,11 +4625,13 @@ function yesNoSummary(mode){
             else add('سیر نقطه (ابدح)', h.ok, `${hope ? 'سؤال از امید است و ' : ''}حکم ${h.ok ? 'حصول' : 'لاحصول'} (مطلوب «${h.info.matlub}» در خانه‌ی ${fa(h.n)}، ${h.deg})`, [h.n]);
         }
     }
-    const y = votes.filter(v => v.yes === true).length, n = votes.filter(v => v.yes === false).length;
+    const rawY = votes.filter(v => v.yes === true).length, rawN = votes.filter(v => v.yes === false).length;
+    const wY = votes.filter(v => v.yes === true).reduce((a, v) => a + v.w, 0), wN = votes.filter(v => v.yes === false).reduce((a, v) => a + v.w, 0);
+    votes.sort((a, b) => b.w - a.w);
     let head;
-    if(mode === 'do') head = y >= n + 2 ? ['انجام بده؛ بیشتر نشانه‌ها نیک‌اند.', 'good'] : n >= y + 2 ? ['انجام نده؛ بیشتر نشانه‌ها نحس‌اند.', 'bad'] : ['دست نگه دار یا با احتیاط و صبر پیش برو؛ نشانه‌ها نزدیک به هم‌اند.', 'mid'];
-    else head = y >= n + 2 ? ['بله، می‌شود.', 'good'] : n >= y + 2 ? ['نه، نمی‌شود.', 'bad'] : y > n ? ['احتمالاً بله، ولی با سختی یا درنگ.', 'mid'] : n > y ? ['احتمالاً نه، مگر سببی پیش بیاید.', 'mid'] : ['جواب روشن نیست؛ نشانه‌ها برابرند.', 'mid'];
-    return { head: it(`جمع‌بندی: <b>${head[0]}</b> (${fa(y)} نشانه‌ی ${mode === 'do' ? 'نیک' : 'بله'}، ${fa(n)} نشانه‌ی ${mode === 'do' ? 'نحس' : 'نه'})`, [], head[1]), items: votes.map(v => v.item) };
+    if(mode === 'do') head = wY >= wN + 3 ? ['انجام بده؛ نشانه‌های قوی‌تر نیک‌اند.', 'good'] : wN >= wY + 3 ? ['انجام نده؛ نشانه‌های قوی‌تر نحس‌اند.', 'bad'] : ['دست نگه دار یا با احتیاط و صبر پیش برو؛ نشانه‌ها نزدیک به هم‌اند.', 'mid'];
+    else head = wY >= wN + 3 ? ['بله، می‌شود.', 'good'] : wN >= wY + 3 ? ['نه، نمی‌شود.', 'bad'] : wY > wN ? ['احتمالاً بله، ولی با سختی یا درنگ.', 'mid'] : wN > wY ? ['احتمالاً نه، مگر سببی پیش بیاید.', 'mid'] : ['جواب روشن نیست؛ نشانه‌ها برابرند.', 'mid'];
+    return { head: it(`جمع‌بندی: <b>${head[0]}</b> (${fa(rawY)} نشانه‌ی ${mode === 'do' ? 'نیک' : 'بله'} و ${fa(rawN)} نشانه‌ی ${mode === 'do' ? 'نحس' : 'نه'}؛ با وزنِ اعتبار ${fa(wY)} به ${fa(wN)} — نشانه‌های قوی‌تر بیشتر شمرده شده‌اند)`, [], head[1]), items: votes.map(v => v.item) };
 }
 /* بازه‌ی عدد از ستون شواهد خانه‌ی مقصود */
 function numberRangeItem(m){
@@ -4704,86 +4888,81 @@ function interpArkan(k){
    فهرست موضوع‌های نیت
    ====================================================================== */
 const TOPICS = [
-    { id: 'general', ico: '🎯', title: 'جواب کلی نیت', desc: 'بله یا نه، انجام بدم یا نه، ضمیر و حصول', lesson: 'hosul',
-      kw: [], subs: { label: 'نوع سؤال:', opts: [['yes', 'می‌شود یا نه؟'], ['do', 'انجام بدم یا نه؟']] },
-      pick: [['do', ['انجام بدم', 'انجام بدهم', 'بکنم یا نه', 'برم یا نه', 'بخرم یا نه', 'صلاحه', 'صلاح است', 'خیر است']]],
+    { id: 'general', ico: '🎯', title: 'جواب کلی نیت', desc: 'بله یا نه، انجام بدم یا نه، موفق می‌شوم، به نتیجه می‌رسم', lesson: 'hosul',
+      kw: ['موفق می‌شوم', 'موفق میشم', 'موفق بشم', 'موفقیت', 'به نتیجه می‌رسم', 'به نتیجه میرسم', 'سرنوشت', 'برم یا نه', 'بروم یا نه', 'بمونم یا نه', 'بمانم یا نه', 'ادامه بدم یا نه', 'ادامه بدهم یا نه', 'قبول کنم یا نه', 'اقدام کنم یا نه'], subs: { label: 'نوع سؤال:', opts: [['yes', 'می‌شود یا نه؟'], ['do', 'انجام بدم یا نه؟']] },
+      pick: [['do', ['انجام بدم', 'انجام بدهم', 'بکنم یا نه', 'برم یا نه', 'بروم یا نه', 'بخرم یا نه', 'بمونم یا نه', 'بمانم یا نه', 'ادامه بدم', 'ادامه بدهم', 'اقدام کنم', 'امضا کنم', 'شروع کنم', 'صلاحه', 'صلاح است', 'خیر است']]],
       run: s => interpGeneral(s || 'yes') },
+    { id: 'amount', ico: '⏳', title: 'کی و چقدر', desc: 'کی برآورده می‌شود، چه مدت، چقدر، چند تا، چه عددی، کدام سمت', lesson: 'time',
+      kw: ['چقدر', 'چند تا', 'چندتا', 'چه مقدار', 'چه عددی', 'چه عدد', 'کدام سمت', 'کدام جهت', 'چه مدت', 'چند وقت', 'چه وقت', 'چه زمانی', 'چند روز دیگر', 'چند ماه دیگر', 'کِی', 'زمان برآورده', 'چند درصد', 'چند میلیون', 'چند تومان', 'چند دلار', 'نرخ', 'مهلت', 'ددلاین', 'کی جواب می‌دهند', 'کی آماده می‌شود', 'کی تمام می‌شود', 'کی واریز'],
+      subs: { label: 'پرسش:', opts: [['15', 'کی برآورده می‌شود (نیت کلی)'], ['7', 'کی ازدواج می‌شود'], ['2', 'کی پول و مال می‌رسد'], ['10', 'کی کار درست می‌شود'], ['9', 'کی غایب می‌آید'], ['5', 'کی فرزند یا معشوق'], ['qty', 'چه مقدار / چند تا'], ['num', 'چه عددی'], ['dir', 'کدام جهت / سمت']] },
+      pick: [['qty', ['چقدر', 'چند تا', 'چندتا', 'مقدار', 'تعداد']], ['num', ['عدد', 'شماره', 'رقم']], ['dir', ['سمت', 'جهت', 'کدام طرف']]],
+      run: s => ['qty', 'num', 'dir'].includes(s) ? interpAmount(s) : interpWhen(Number(s === 'when' || !s ? 15 : s)) },
     { id: 'illness', ico: '🩺', title: 'بیماری و درمان', desc: 'نوع بیماری، پزشک، سفر درمانی، محل درد', lesson: 'illness',
-      kw: ['بیمار', 'بیماری', 'مریض', 'درد', 'سلامت', 'دکتر', 'پزشک', 'جراحی', 'شفا', 'درمان'],
+      kw: ['بیمار', 'بیماری', 'مریض', 'درد', 'سلامت', 'دکتر', 'پزشک', 'جراحی', 'شفا', 'درمان', 'کرونا', 'کووید', 'آزمایش', 'تست', 'جواب آزمایش', 'ام‌آرآی', 'سی‌تی', 'سونوگرافی', 'آندوسکوپی', 'سرطان', 'تومور', 'دیابت', 'قند خون', 'فشار خون', 'قلب', 'کلیه', 'کبد', 'افسردگی', 'اضطراب', 'استرس', 'روان', 'اعصاب', 'دندان', 'ایمپلنت', 'واکسن', 'بستری', 'آی‌سی‌یو', 'چکاپ', 'رژیم', 'لاغری', 'چاقی', 'اعتیاد', 'ترک اعتیاد'],
       subs: { label: 'سن بیمار:', opts: [['adult', '۷ سال به بالا'], ['child', 'از تولد تا ۷ سالگی']] },
       run: s => interpIllness(s || 'adult') },
     { id: 'sorcery', ico: '🔮', title: 'سحر و جادو', desc: 'هست یا نه، نوع، محل، چند بار، دوست یا دشمن', lesson: 'sorcery',
       kw: ['سحر', 'جادو', 'طلسم', 'نفرین', 'فحاشی', 'بخت بسته', 'بستگی'], run: () => interpSorcery() },
-    { id: 'missing', ico: '📍', title: 'غائب و فراری', desc: 'کجاست، برمی‌گردد، چه مدت', lesson: 'missing',
-      kw: ['گمشده', 'غایب', 'غائب', 'فراری', 'گریخت', 'فرار', 'خبر ندارم'], run: () => interpMissing() },
-    { id: 'theft', ico: '🔑', title: 'دزدی و گمشده‌ی مال', desc: 'دزد کیست، پیدا می‌شود، جنس گمشده', lesson: 'theft',
-      kw: ['دزد', 'دزدی', 'سرقت', 'سارق', 'گم کرده', 'گم شده'],
-      subs: { label: 'سؤال درباره‌ی:', opts: [['theft', 'دزدی'], ['lost', 'شیء گم‌شده']] },
-      run: s => interpTheft(s || 'theft') },
-    { id: 'marriage', ico: '💍', title: 'ازدواج و همسر', desc: 'سازگاری، ثبات یا جدایی', lesson: 'marriage',
-      kw: ['ازدواج', 'عروسی', 'نامزد', 'همسر', 'شوهر', 'خواستگار', 'خواستگاری', 'طلاق', 'جدایی', 'بختم', 'بخت بسته'],
-      subs: { label: 'نوع سؤال:', opts: [['will', 'ازدواج می‌شود یا نه؟'], ['delay', 'علت تأخیر ازدواج'], ['main', 'سازگاری، آینده و عاقبت'], ['two', 'دو همسر: کدام بیشتر دوست دارد']] },
+    { id: 'marriage', ico: '💍', title: 'ازدواج و همسر', desc: 'می‌شود یا نه، سازگاری، تأخیر، سن و حال زن', lesson: 'marriage',
+      kw: ['ازدواج', 'عروسی', 'نامزد', 'همسر', 'شوهر', 'خواستگار', 'خواستگاری', 'طلاق', 'جدایی', 'بختم', 'بخت بسته', 'صیغه', 'ازدواج موقت', 'عقد دائم', 'مهریه', 'جهیزیه', 'نامزدی', 'بهم زدن', 'به‌هم زدن', 'کراش', 'دوست‌دختر', 'دوست دختر', 'دوست‌پسر', 'دوست پسر', 'رابطه‌ام', 'رابطه عاطفی', 'آشتی', 'برگرده پیشم', 'برمی‌گردد پیشم', 'پشیمون', 'پشیمان', 'جواب رد', 'جواب مثبت'],
+      subs: { label: 'نوع سؤال:', opts: [['will', 'ازدواج می‌شود یا نه؟'], ['delay', 'علت تأخیر ازدواج'], ['main', 'سازگاری، آینده و عاقبت'], ['two', 'دو همسر: کدام بیشتر دوست دارد'], ['age', 'زن جوان است یا پیر، دارا یا ندار']] },
       pick: [['two', ['دو همسر', 'دو زن', 'هوو']], ['delay', ['تاخیر', 'تأخیر', 'دیر', 'بخت', 'بسته', 'علت']], ['main', ['سازگار', 'عاقبت', 'آینده', 'طلاق']], ['will', ['ازدواج', 'خواستگار', 'عقد']]],
-      run: s => s === 'two' ? interpTwoWives() : s === 'delay' ? interpMarriageDelay() : s === 'main' ? interpMarriage() : interpMarriageWill() },
-    { id: 'job', ico: '💼', title: 'شغل و کار', desc: 'وضعیت کار، مقایسه، انتخاب شغل', lesson: 'job',
-      kw: ['شغل', 'استخدام', 'اشتغال', 'بیکار', 'حرفه', 'رشته', 'کار'],
-      subs: { label: 'نوع سؤال:', opts: [['status', 'وضعیت کار / پیدا کردن کار'], ['multi', 'مقایسه‌ی ۲ تا ۴ کار'], ['field', 'چه شغلی انتخاب کنم']] },
-      run: s => interpJob(s || 'status') },
-    { id: 'car', ico: '🚗', title: 'خرید و فروش ماشین', desc: 'سالم یا خراب، فروش زود یا دیر', lesson: 'car',
-      kw: ['ماشین', 'خودرو', 'اتومبیل', 'سواری'],
-      subs: { label: 'می‌خواهد:', opts: [['buy', 'بخرد'], ['sell', 'بفروشد']] },
-      run: s => interpCar(s || 'buy') },
-    { id: 'trade', ico: '💰', title: 'معامله و مال', desc: 'خرید و فروش، سود و زیان، قرض', lesson: 'trade',
-      kw: ['معامله', 'خرید', 'فروش', 'تجارت', 'کسب', 'پول', 'سود', 'ضرر', 'قرض', 'سرمایه'], run: () => interpTrade() },
-    { id: 'travel', ico: '🧳', title: 'سفر', desc: 'رفتن یا نرفتن، سفر خارج و تفریح', lesson: 'travel',
-      kw: ['سفر', 'مسافرت', 'مهاجرت'],
-      subs: { label: 'نوع سؤال:', opts: [['go', 'سفر خارج و تفریح'], ['stay', 'سفر بهتر است یا ماندن']] },
-      pick: [['stay', ['بمانم', 'بروم یا', 'حذر']]],
-      run: s => s === 'stay' ? interpTravelStay() : interpTravel() },
+      run: s => s === 'age' ? extQuestion('zan', '👩', 'زن جوان است یا پیر') : s === 'two' ? interpTwoWives() : s === 'delay' ? interpMarriageDelay() : s === 'main' ? interpMarriage() : interpMarriageWill() },
+    { id: 'child', ico: '👶', title: 'فرزند و بارداری', desc: 'بچه‌دار شدن، شمار، وضع حمل، دختر یا پسر', lesson: 'child',
+      kw: ['فرزند', 'بچه', 'حاملگی', 'باردار', 'حامله', 'زایمان', 'بچه‌دار', 'آی‌وی‌اف', 'آیویاف', 'لقاح مصنوعی', 'میکرواینجکشن', 'نابارور', 'ناباروری', 'بچه‌دار نمیشم', 'سقط', 'سزارین', 'زایمان طبیعی', 'جنسیت بچه', 'دختره یا پسر', 'اسپرم', 'تخمک', 'فریز تخمک'], run: () => interpChild() },
+    { id: 'job', ico: '💼', title: 'کار، شغل، تحصیل و امتحان', desc: 'وضع کار، استخدام، کسب‌وکار، تحصیل، مصاحبه و قبولی', lesson: 'job',
+      kw: ['شغل', 'استخدام', 'اشتغال', 'بیکار', 'حرفه', 'رشته', 'کار', 'امتحان', 'قبولی', 'کنکور', 'دانشگاه', 'مصاحبه', 'شغل دوم', 'فریلنس', 'فریلنسری', 'دورکاری', 'ریموت', 'استعفا', 'اخراج', 'ترفیع', 'ارتقای شغلی', 'حقوق', 'افزایش حقوق', 'قرارداد کاری', 'کارمند', 'کارفرما', 'بیزینس', 'کسب‌وکار', 'کسب و کار', 'استارتاپ', 'کارآفرینی', 'فروشگاه اینترنتی', 'پیج کاری', 'جواز کسب', 'درس', 'درسم', 'تحصیل', 'مدرسه', 'کلاس', 'ارشد', 'کارشناسی ارشد', 'دکترا', 'پایان‌نامه', 'تز', 'مدرک', 'بورسیه', 'المپیاد', 'ترم', 'واحد درسی', 'افتادم', 'پاس کردن', 'نمره', 'معدل', 'تافل', 'آیلتس', 'آزمون استخدامی', 'پیج', 'فالوور', 'اینستاگرام', 'تبلیغات', 'فروش اینترنتی', 'کانال تلگرام', 'یوتیوب', 'بلاگری', 'تولید محتوا', 'اینفلوئنسر', 'دیجیتال مارکتینگ', 'گواهینامه', 'آیین‌نامه', 'آزمون رانندگی'],
+      subs: { label: 'نوع سؤال:', opts: [['status', 'وضعیت کار / پیدا کردن کار'], ['multi', 'مقایسه‌ی ۲ تا ۴ کار'], ['field', 'چه شغلی انتخاب کنم'], ['interview', 'مصاحبه و مباحثه: برنده می‌شوم؟'], ['exam', 'قبولی در امتحان و دانشگاه'], ['startup', 'کسب‌وکار و استارتاپ: می‌گیرد؟']] },
+      pick: [['exam', ['امتحان', 'قبول', 'کنکور', 'دانشگاه', 'مدرسه', 'آزمون', 'تافل', 'آیلتس', 'ارشد', 'دکترا', 'المپیاد', 'نمره', 'معدل', 'پایان‌نامه', 'دفاع', 'درس', 'گواهینامه', 'آیین‌نامه', 'آزمون رانندگی']], ['startup', ['استارتاپ', 'کسب‌وکار', 'کسب و کار', 'بیزینس', 'کارآفرینی', 'مغازه بزنم', 'فروشگاه اینترنتی', 'راه بندازم']], ['interview', ['مصاحبه', 'مباحثه', 'مناظره']]],
+      run: s => s === 'exam' ? extQuestion('exam', '🎓', 'قبولی در امتحان') : s === 'interview' ? extQuestion('interview', '🎤', 'مصاحبه و مباحثه') : s === 'startup' ? interpStartup() : interpJob(s || 'status') },
+    { id: 'trade', ico: '💰', title: 'مال، معامله و سرمایه', desc: 'سود و زیان، وام و قرض، بورس و طلا و ارز، خرید و فروش و ماشین', lesson: 'trade',
+      kw: ['معامله', 'خرید', 'فروش', 'تجارت', 'کسب', 'پول', 'سود', 'ضرر', 'قرض', 'سرمایه', 'ماشین', 'خودرو', 'اتومبیل', 'سواری', 'بورس', 'سهام', 'سهم', 'ارز', 'دلار', 'یورو', 'طلا', 'سکه', 'رمزارز', 'ارز دیجیتال', 'بیت‌کوین', 'بیتکوین', 'کریپتو', 'تتر', 'سرمایه‌گذاری', 'سرمایه گذاری', 'صندوق سرمایه', 'وام', 'بانک', 'قسط', 'اقساط', 'تسهیلات', 'چک', 'لیزینگ', 'بیمه', 'مالیات', 'درآمد دلاری', 'فروش آنلاین', 'گوشی بخرم', 'لپ‌تاپ بخرم', 'خرید اقساطی', 'طلافروشی', 'بازنشستگی', 'مستمری', 'بیمه تکمیلی', 'حقوق بازنشستگی'],
+      subs: { label: 'نوع سؤال:', opts: [['deal', 'معامله، سود و زیان، قرض'], ['invest', 'سرمایه‌گذاری: بورس، طلا، ارز'], ['tijarat', 'تجارت و خرید و فروش جنس'], ['buy', 'خرید ماشین'], ['sell', 'فروش ماشین']] },
+      pick: [['buy', ['خرید ماشین', 'ماشین بخرم', 'خودرو بخرم']], ['sell', ['فروش ماشین', 'ماشین بفروشم', 'خودرو بفروشم']], ['invest', ['بورس', 'سهام', 'سهم', 'طلا', 'سکه', 'ارز', 'دلار', 'یورو', 'رمزارز', 'ارز دیجیتال', 'بیت‌کوین', 'بیتکوین', 'کریپتو', 'تتر', 'سرمایه‌گذاری', 'سرمایه گذاری', 'صندوق سرمایه']], ['tijarat', ['تجارت', 'جنس', 'بازار', 'مغازه']]],
+      run: s => s === 'buy' || s === 'sell' ? interpCar(s) : s === 'invest' ? interpInvest() : s === 'tijarat' ? extQuestion('trade', '🧾', 'تجارت و خرید و فروش جنس') : interpTrade() },
+    { id: 'theft', ico: '🔑', title: 'دزدی و گم‌شده', desc: 'دزد کیست، مال پیدا می‌شود، جنس گم‌شده', lesson: 'theft',
+      kw: ['دزد', 'دزدی', 'سرقت', 'سارق', 'گم کرده', 'گم شده', 'کلاهبرداری', 'کلاه‌برداری', 'کلاه برداری', 'هک', 'هک شدن', 'فیشینگ', 'سرقت اینترنتی', 'کارت بانکی', 'حسابم خالی', 'رمز دزدیده', 'گوشیم دزدیده', 'موبایلم گم', 'کیف پولم', 'مدارکم گم', 'حیوان خانگی', 'سگم گم', 'گربه‌ام گم', 'حیوانم گم', 'پرنده‌ام'],
+      subs: { label: 'سؤال درباره‌ی:', opts: [['theft', 'دزدی'], ['lost', 'شیء گم‌شده']] },
+      run: s => s === 'lost' ? withExt(interpTheft('lost'), 'lost', '💍', 'پیدا شدن مال گم‌شده (طلا، انگشتر، پول)') : interpTheft(s || 'theft') },
+    { id: 'missing', ico: '🧳', title: 'غایب، سفر و مهاجرت', desc: 'غایب کجاست و برمی‌گردد، سفر، ویزا و مهاجرت', lesson: 'missing',
+      kw: ['گمشده', 'غایب', 'غائب', 'فراری', 'گریخت', 'فرار', 'خبر ندارم', 'سفر', 'مسافرت', 'مهاجرت', 'ویزا', 'ویزای', 'اقامت', 'گرین کارت', 'گرین‌کارت', 'سفارت', 'پاسپورت', 'گذرنامه', 'پناهندگی', 'اپلای', 'پذیرش دانشگاه خارج', 'بلیط', 'پرواز', 'تور', 'کنسل پرواز', 'ریجکت ویزا', 'وقت سفارت'],
+      subs: { label: 'نوع سؤال:', opts: [['missing', 'غایب و فراری: کجاست، برمی‌گردد'], ['migrate', 'مهاجرت، ویزا و اقامت'], ['go', 'سفر و تفریح'], ['stay', 'سفر بروم یا بمانم']] },
+      pick: [['stay', ['بمانم', 'بروم یا', 'حذر']], ['migrate', ['ویزا', 'اقامت', 'سفارت', 'پاسپورت', 'گذرنامه', 'اپلای', 'پناهندگی', 'گرین کارت', 'مهاجرت']], ['go', ['سفر', 'مسافرت', 'تفریح', 'پرواز', 'بلیط', 'تور']]],
+      run: s => s === 'migrate' ? interpMigrate() : s === 'go' ? interpTravel() : s === 'stay' ? interpTravelStay() : interpMissing() },
+    { id: 'home', ico: '🏡', title: 'خانه، ملک و جابه‌جایی', desc: 'عوض کردن خانه و مغازه، ساختن خانه، ملک', lesson: 'houses',
+      kw: ['عوض کردن خانه', 'تغییر مکان', 'اسباب‌کشی', 'جابجایی', 'جابه‌جایی', 'مغازه', 'خانه بخرم', 'ملک', 'زمین', 'ساختن خانه', 'اجاره', 'رهن', 'ودیعه', 'وام مسکن', 'خرید آپارتمان', 'آپارتمان', 'ویلا', 'زمین بخرم', 'بازسازی', 'نقل مکان', 'شهر جدید', 'اجاره‌نشینی', 'خونه بخرم', 'پیش‌خرید', 'مسکن', 'خانه بفروشم', 'خونه بفروشم', 'فروش خانه', 'فروش ملک', 'ملک بفروشم', 'فروش آپارتمان', 'خانه بخرم یا نه'],
+      subs: { label: 'نوع سؤال:', opts: [['property', 'خرید یا فروش ملک و خانه'], ['move', 'عوض کردن خانه، مغازه یا شهر'], ['mhome', 'جابه‌جایی و اسباب‌کشی'], ['h4', 'خانه، ملک و زمین']] },
+      pick: [['property', ['بخرم', 'بفروشم', 'خرید آپارتمان', 'خرید خانه', 'خونه بخرم', 'وام مسکن', 'آپارتمان', 'ویلا', 'زمین بخرم', 'پیش‌خرید', 'مسکن']], ['move', ['عوض', 'تغییر مکان', 'مغازه', 'شهر']], ['mhome', ['جابجایی', 'جابه‌جایی', 'اسباب‌کشی']]],
+      run: s => s === 'property' ? interpProperty() : s === 'mhome' ? interpKin('mhome') : s === 'h4' ? interpHouseOnly(4) : extQuestion('place', '🏡', 'عوض کردن خانه و مکان') },
     { id: 'mind', ico: '🧠', title: 'طرف مقابل: فکر، نام، راستی', desc: 'در فکرش چیست، اسمش چند حرف است، راست می‌گوید؟', lesson: 'points',
-      kw: ['در فکر', 'فکر می‌کند', 'فکرش', 'ضمیر', 'حروف اسم', 'اسمش', 'نامش', 'راست', 'دروغ', 'صادق'],
+      kw: ['در فکر', 'فکر می‌کند', 'فکرش', 'ضمیر', 'حروف اسم', 'اسمش', 'نامش', 'راست', 'دروغ', 'صادق', 'بلاکم کرده', 'بلاک کرده', 'سین زد', 'سین کرد', 'جوابمو نمیده', 'جوابم را نمی‌دهد', 'بهم فکر می‌کند', 'بهم فکر میکنه', 'دلش با منه', 'پیاممو خوند'],
       subs: { label: 'سؤال:', opts: [['mind', 'در فکرش چیست'], ['name', 'اسمش چند حرف است'], ['news', 'خبرش راست است؟'], ['illness', 'بیماری‌اش راست است؟'], ['promise', 'وعده‌اش راست است؟']] },
       pick: [['name', ['حروف اسم', 'اسمش', 'نامش']], ['promise', ['وعده', 'قول']], ['news', ['راست', 'دروغ', 'صادق']]],
       run: s => s === 'name' ? interpName() : ['news', 'illness', 'promise'].includes(s) ? interpTruth(s) : interpMind() },
-    { id: 'arkan', ico: '👥', title: 'سؤال یک، دو یا سه نفره', desc: 'خانه‌های هر شخص (رکن) جداگانه', lesson: 'arkan',
-      kw: ['واریز', 'کارت به کارت', 'همکاری', 'پول بفرستد', 'برای دوستم', 'واسطه'],
-      subs: { label: 'تعداد ارکان سؤال:', opts: [['2', 'دو رکن: من و یک نفر'], ['3', 'سه رکن: با واسطه یا نفر سوم'], ['1', 'یک رکن: فقط خودم']] },
-      run: s => interpArkan(Number(s || 2)) },
-    { id: 'amount', ico: '🔢', title: 'زمان، مقدار، عدد و جهت', desc: 'کی، چه مدت، چقدر، چند تا، چه عددی، کدام سمت', lesson: 'time',
-      kw: ['چقدر', 'چند تا', 'چندتا', 'چه مقدار', 'چه عددی', 'چه عدد', 'کدام سمت', 'کدام جهت', 'چه مدت', 'چند وقت'],
-      subs: { label: 'پرسش:', opts: [['when', 'کی / چه مدت'], ['qty', 'چه مقدار / چند تا'], ['num', 'چه عددی'], ['dir', 'کدام جهت / سمت']] },
-      pick: [['qty', ['چقدر', 'چند تا', 'چندتا', 'مقدار', 'تعداد']], ['num', ['عدد', 'شماره', 'رقم']], ['dir', ['سمت', 'جهت', 'کدام طرف']], ['when', ['کی', 'چه وقت', 'مدت', 'چند وقت']]],
-      run: s => interpAmount(s || 'when') },
-    { id: 'when', ico: '⏳', title: 'کی برآورده می‌شود', desc: 'روز، هفته، ماه یا سال', lesson: 'time',
-      kw: ['چه وقت', 'چه زمانی', 'چند روز دیگر', 'چند ماه دیگر', 'کِی', 'زمان برآورده'],
-      subs: { label: 'خانه‌ی مقصود:', opts: [['15', 'نیت کلی (۱۵)'], ['7', 'ازدواج (۷)'], ['2', 'مال و پول (۲)'], ['10', 'شغل (۱۰)'], ['9', 'آمدن غائب (۹)'], ['5', 'فرزند و معشوق (۵)']] },
-      run: s => interpWhen(Number(s || 15)) },
-    { id: 'child', ico: '👶', title: 'فرزند و بارداری', desc: 'بچه‌دار شدن، شمار، وضع حمل، دختر یا پسر', lesson: 'child',
-      kw: ['فرزند', 'بچه', 'حاملگی', 'باردار', 'حامله', 'زایمان', 'بچه‌دار'], run: () => interpChild() },
-    { id: 'rival', ico: '⚔️', title: 'رقابت، دعوا و محبت', desc: 'کدام طرف پیروز است، کدام بیشتر دوست دارد', lesson: 'rival',
-      kw: ['دعوا', 'رقیب', 'مسابقه', 'پیروز', 'شکایت', 'خصم', 'دوستم دارد', 'دوست دارد', 'محبت', 'علاقه'],
-      subs: { label: 'سؤال:', opts: [['fight', 'رقابت و دعوا'], ['love', 'کدام بیشتر دوست دارد']] },
-      pick: [['love', ['دوستم دارد', 'دوست دارد', 'محبت', 'علاقه']]],
-      run: s => s === 'love' ? interpLove() : interpRival() },
-    { id: 'treasure', ico: '💎', title: 'دفینه و سهم غیب', desc: 'دفینه هست، کدام سمت', lesson: 'treasure',
-      kw: ['دفینه', 'دفین', 'گنج'], run: () => interpTreasure() },
-    { id: 'self', ico: '🪢', title: 'علت مشکلات، دعوا و بیماری', desc: 'در خودم، در شخص دیگر یا در خانه', lesson: 'self',
-      kw: ['علت', 'این همه', 'چرا این', 'بدبیاری', 'بدشانسی', 'گره', 'گرفتاری', 'مشکلات زندگی', 'مشکلاتم', 'کارهایم بسته', 'کارم بسته', 'بسته است', 'نحسی', 'پیشرفت نمی', 'چرا کار', 'دعوا و', 'بیماری و', 'اختلاف و', 'جنگ'],
-      subs: { label: 'گرفتاری در:', opts: [['me', 'خودم'], ['person', 'شخص دیگر'], ['home', 'خانه و منزل']] },
-      pick: [['home', ['خانه', 'منزل', 'خانواده', 'خونه']], ['person', ['او ', 'طرف', 'شخص', 'فلانی', 'این آدم', 'اون']]],
-      run: s => interpTrouble(s || 'me') },
+    { id: 'rival', ico: '⚔️', title: 'دعوا، رقابت، محبت و گرفتاری', desc: 'کدام برنده است، کدام بیشتر دوست دارد، علت مشکلات', lesson: 'rival',
+      kw: ['دعوا', 'رقیب', 'مسابقه', 'پیروز', 'شکایت', 'خصم', 'دوستم دارد', 'دوست دارد', 'محبت', 'علاقه', 'علت', 'این همه', 'چرا این', 'بدبیاری', 'بدشانسی', 'گره', 'گرفتاری', 'مشکلات زندگی', 'مشکلاتم', 'کارهایم بسته', 'کارم بسته', 'بسته است', 'نحسی', 'پیشرفت نمی', 'چرا کار', 'دعوا و', 'بیماری و', 'اختلاف و', 'جنگ', 'کراش', 'رقیب عشقی', 'مسابقه', 'قرعه‌کشی', 'لاتاری', 'شرط‌بندی', 'انتخابات', 'رأی آوردن', 'کاندید', 'چشم زخم', 'چشم خوردم', 'چشم‌خوردگی', 'انرژی منفی', 'نظر بد', 'بستن کارم', 'گره در کارم', 'چرا هیچی درست نمیشه', 'چرا زندگیم', 'دادگاه', 'شکایت', 'وکیل', 'پرونده', 'دعوی حقوقی', 'چک برگشتی', 'سفته', 'حکم دادگاه', 'دادسرا', 'حضانت', 'طلبم را پس می‌گیرم'],
+      subs: { label: 'سؤال:', opts: [['fight', 'رقابت و دعوا: کدام برنده است'], ['love', 'کدام بیشتر دوست دارد'], ['me', 'علت گرفتاری در خودم'], ['person', 'گرفتاری در شخص دیگر'], ['home', 'گرفتاری در خانه']] },
+      pick: [['love', ['دوستم دارد', 'دوست دارد', 'محبت', 'علاقه', 'کراش', 'رقیب عشقی']], ['home', ['منزل', 'خونه']], ['me', ['علت', 'بدبیاری', 'بدشانسی', 'گره', 'گرفتاری', 'مشکلاتم', 'بسته است', 'نحسی', 'چشم زخم', 'چشم خوردم', 'انرژی منفی', 'بستن کارم', 'گره در کارم', 'چرا هیچی درست']]],
+      run: s => s === 'love' ? interpLove() : ['me', 'person', 'home'].includes(s) ? interpTrouble(s) : interpRival() },
     { id: 'family', ico: '🏠', title: 'اختلاف با اعضای خانواده', desc: 'با همسر، پدر و مادر، فرزند، خواهر و برادر', lesson: 'family',
-      kw: ['خانواده', 'خانوادگی', 'اختلاف', 'دعوای خانه', 'مشکلات خانه', 'آرامش خانه', 'تنش', 'قهر', 'با همسرم', 'با شوهرم', 'با پدرم', 'با مادرم', 'با برادرم', 'با خواهرم', 'با بچه', 'با فرزند'],
+      kw: ['خانواده', 'خانوادگی', 'اختلاف', 'دعوای خانه', 'مشکلات خانه', 'آرامش خانه', 'تنش', 'قهر', 'با همسرم', 'با شوهرم', 'با پدرم', 'با مادرم', 'با برادرم', 'با خواهرم', 'با بچه', 'با فرزند', 'طلاق عاطفی', 'بی‌محلی', 'دعوای خانوادگی', 'قطع رابطه با', 'بلاک فامیل'],
       subs: { label: 'درباره‌ی:', opts: [['parents', 'با پدر و مادر'], ['spouse', 'با همسر'], ['children', 'با فرزندان'], ['siblings', 'با خواهر و برادر'], ['general', 'کل خانواده']] },
       pick: [['spouse', ['همسر', 'شوهر', 'زنم']], ['parents', ['پدر', 'مادر']], ['children', ['فرزند', 'بچه']], ['siblings', ['برادر', 'خواهر']]],
       run: s => interpFamily(s || 'parents') },
-    { id: 'other', ico: '📚', title: 'سایر موضوعات و خویشان', desc: 'ملک، دشمن، امید، عمو، دایی، رنج پدر و مادر، جابه‌جایی…', lesson: 'houses',
+    { id: 'treasure', ico: '💎', title: 'دفینه و سهم غیب', desc: 'دفینه هست، کدام سمت', lesson: 'treasure',
+      kw: ['دفینه', 'دفین', 'گنج'], run: () => interpTreasure() },
+    { id: 'arkan', ico: '👥', title: 'سؤال یک، دو یا سه نفره', desc: 'خانه‌های هر شخص (رکن) جداگانه', lesson: 'arkan',
+      kw: ['واریز', 'کارت به کارت', 'همکاری', 'پول بفرستد', 'برای دوستم', 'واسطه', 'ضامن', 'وام با ضامن', 'شراکت', 'سرمایه‌گذار', 'پارتنر', 'قرض بدم', 'قرض بدهم', 'پول قرض بدهم', 'چک ضمانت'],
+      subs: { label: 'تعداد ارکان سؤال:', opts: [['2', 'دو رکن: من و یک نفر'], ['3', 'سه رکن: با واسطه یا نفر سوم'], ['1', 'یک رکن: فقط خودم']] },
+      run: s => interpArkan(Number(s || 2)) },
+    { id: 'other', ico: '📚', title: 'سایر موضوعات', desc: 'عمو، عمه، دایی، پدربزرگ، نوه، عروس و داماد، دشمن، ارث، امید', lesson: 'houses',
       kw: ['خانه', 'ملک', 'زمین', 'دشمن', 'زندان', 'ارث', 'برادر', 'خواهر', 'دوست', 'عمو', 'عمه', 'دایی', 'خاله', 'پدربزرگ', 'مادربزرگ', 'عروس', 'داماد', 'نوه', 'برادرزاده', 'خواهرزاده', 'جابجایی', 'جابه‌جایی', 'اسباب‌کشی'],
       subs: { label: 'موضوع:', opts: [['h5', 'معشوق، نامه و هدیه'], ['h4', 'پدر، خانه و ملک'], ['h3', 'برادر، خواهر و خویشان'], ['h8', 'خطر، ارث و مال غایب'], ['h9', 'علم، تحصیل و سفر دور'], ['h11', 'امید، دوستان و بخت'], ['h12', 'دشمن، زندان و گرفتاری'], ...Object.entries(kinHouses).map(([k, v]) => [k, v[1]])] },
       pick: [['amu', ['عمو', 'عمه']], ['dayi', ['دایی', 'خاله']], ['grand', ['پدربزرگ']], ['csp', ['عروس', 'داماد']], ['nephew', ['برادرزاده', 'خواهرزاده']], ['grandc', ['نوه']], ['mhome', ['جابجایی', 'جابه‌جایی', 'اسباب‌کشی']], ['h4', ['خانه', 'ملک', 'زمین']], ['h12', ['دشمن', 'زندان']], ['h8', ['ارث']], ['h3', ['برادر', 'خواهر']], ['h11', ['دوست']]],
       run: s => kinHouses[s] ? interpKin(s) : interpHouseOnly(Number((s || 'h5').slice(1))) }
 ];
-const topicById = id => TOPICS.find(t => t.id === id) || TOPICS[0];
+const TOPIC_ALIAS = { car: 'trade', travel: 'missing', when: 'amount', self: 'rival' };
+const topicById = id => TOPICS.find(t => t.id === (TOPIC_ALIAS[id] || id)) || TOPICS[0];
 
 /* تشخیص موضوع از روی متن نیت (بیشترین کلمه‌ی کلیدیِ هم‌خوان) */
 function detectTopic(text){
@@ -4910,16 +5089,131 @@ const topicGridEl = $('topicGrid');
 const subOptsEl = $('subOpts');
 const topicHintEl = $('topicHint');
 
+/* ======================================================================
+   باب‌های نیت — ساختارِ صاف (بدون لایه‌ی توی‌درتو)
+   هر نیت مستقیم به (موضوع، زیرموضوع) اشاره دارد و با یک کلیک انتخاب می‌شود.
+   i = [موضوع, زیرموضوع|null, عنوان, آیکون]
+   ====================================================================== */
+const INTENT_CHAPTERS = [
+    { label: 'کلی و زمان', ico: '🎯', items: [
+        ['general','yes','می‌شود یا نه؟','🎯'],
+        ['general','do','انجامش بدهم یا نه؟','✅'],
+        ['amount','15','کِی برآورده می‌شود؟','⏳'],
+        ['amount','qty','چه مقدار / چند تا؟','🔢'],
+        ['amount','num','چه عددی؟','#️⃣'],
+        ['amount','dir','کدام جهت و سمت؟','🧭']
+    ]},
+    { label: 'ازدواج و عشق', ico: '💍', items: [
+        ['marriage','will','ازدواج می‌شود یا نه؟','💍'],
+        ['marriage','delay','علت تأخیر ازدواج','⏳'],
+        ['marriage','main','سازگاری، آینده و عاقبت','💞'],
+        ['marriage','age','جوان/پیر، دارا/ندار','👰'],
+        ['marriage','two','دو همسر: کدام بیشتر؟','💑'],
+        ['amount','7','کِی ازدواج می‌کنم؟','📅'],
+        ['rival','love','کدام بیشتر دوستم دارد؟','❤️'],
+        ['mind','mind','در فکرش چیست؟','💭'],
+        ['mind','promise','وعده‌اش راست است؟','🤝']
+    ]},
+    { label: 'فرزند و بارداری', ico: '👶', items: [
+        ['child',null,'فرزند و بارداری','👶'],
+        ['amount','5','کِی فرزند یا معشوق؟','📅']
+    ]},
+    { label: 'فامیل و خویشان', ico: '👨‍👩‍👧‍👦', items: [
+        ['family','spouse','اختلاف با همسر','💔'],
+        ['family','parents','اختلاف با پدر و مادر','👪'],
+        ['family','children','اختلاف با فرزندان','🧒'],
+        ['family','siblings','اختلاف با خواهر و برادر','👫'],
+        ['family','general','کلِ خانواده','🏠'],
+        ['other','h3','برادر، خواهر و خویشان (عمو، دایی، نوه…)','👨‍👩‍👧'],
+        ['other','h4','پدر و بزرگ‌ترها','👴'],
+        ['other','h5','فرزند، معشوق و نامه','💌']
+    ]},
+    { label: 'کار و تحصیل', ico: '💼', items: [
+        ['job','status','وضعیت و پیدا کردن کار','💼'],
+        ['job','field','چه شغلی انتخاب کنم؟','🧭'],
+        ['job','multi','مقایسه‌ی چند کار','⚖️'],
+        ['job','interview','مصاحبه: برنده می‌شوم؟','🎤'],
+        ['job','exam','درس، امتحان و دانشگاه','🎓'],
+        ['job','startup','کسب‌وکار و استارتاپ','🚀'],
+        ['amount','10','کِی کار درست می‌شود؟','⏳'],
+        ['other','h9','علم، تحصیل و سفر دور','📚']
+    ]},
+    { label: 'مال و سرمایه', ico: '💰', items: [
+        ['trade','deal','معامله، سود، زیان، قرض و وام','💰'],
+        ['trade','invest','بورس، طلا و ارز','📈'],
+        ['trade','tijarat','تجارت و خرید و فروش جنس','🛒'],
+        ['trade','buy','خرید ماشین','🚗'],
+        ['trade','sell','فروش ماشین','🔑'],
+        ['amount','2','کِی پول و مال می‌رسد؟','📅'],
+        ['treasure',null,'دفینه و سهم غیب','💎'],
+        ['other','h8','خطر، ارث و مال غایب','🧾']
+    ]},
+    { label: 'خانه، ملک و سفر', ico: '🏡', items: [
+        ['home','property','خرید یا فروش ملک و خانه','🏡'],
+        ['home','move','عوض کردن خانه، مغازه یا شهر','📦'],
+        ['home','mhome','جابه‌جایی و اسباب‌کشی','🚚'],
+        ['home','h4','خانه، ملک و زمین','🏞️'],
+        ['missing','go','سفر و تفریح','✈️'],
+        ['missing','stay','سفر بروم یا بمانم؟','🤔'],
+        ['missing','migrate','مهاجرت، ویزا و اقامت','🛂']
+    ]},
+    { label: 'یافتن و غایب', ico: '🔎', items: [
+        ['theft','theft','دزدی','🕵️'],
+        ['theft','lost','شیء گم‌شده','🔦'],
+        ['missing','missing','غایب و فراری: کجاست، برمی‌گردد','🧳'],
+        ['amount','9','کِی غایب می‌آید؟','📅'],
+        ['mind','name','اسم طرف چند حرف است؟','🔤'],
+        ['mind','news','خبرش راست است؟','📰']
+    ]},
+    { label: 'سلامت و معنوی', ico: '🩺', items: [
+        ['illness','adult','بیماری و درمان (۷ سال به بالا)','🩺'],
+        ['illness','child','بیماری کودک (تا ۷ سال)','🧸'],
+        ['mind','illness','بیماری‌اش راست است؟','🤒'],
+        ['sorcery',null,'سحر و جادو','🔮']
+    ]},
+    { label: 'دعوا و گرفتاری', ico: '⚔️', items: [
+        ['rival','fight','رقابت و دعوا: کدام برنده است','⚔️'],
+        ['rival','me','علت گرفتاری در خودم','🌀'],
+        ['rival','person','گرفتاری در شخص دیگر','👤'],
+        ['rival','home','گرفتاری در خانه','🏚️'],
+        ['other','h12','دشمن، زندان و گرفتاری','⛓️']
+    ]},
+    { label: 'بخت و سایر', ico: '🌟', items: [
+        ['other','h11','امید، دوستان و بخت','🌟'],
+        ['arkan','1','فقط خودم (یک رکن)','🧍'],
+        ['arkan','2','من و یک نفر (دو رکن)','🤝'],
+        ['arkan','3','با واسطه یا نفر سوم (سه رکن)','👥'],
+        ['other',null,'سایر موضوعات (پیشرفته)','📚']
+    ]}
+];
+function intentPressed(topic, sub){
+    if(state.topic !== topic) return false;
+    const t = topicById(topic);
+    const cur = t && t.subs ? (state.sub[topic] || t.subs.opts[0][0]) : null;
+    return (sub || null) === (cur || null);
+}
+function intentCardHTML([topic, sub, title, ico]){
+    return `
+        <button type="button" class="topic-card" data-topic="${topic}" data-sub="${sub || ''}" aria-pressed="${intentPressed(topic, sub)}">
+            <span class="tc-ico" aria-hidden="true">${ico}</span>
+            <span><span class="tc-t">${title}</span></span>
+        </button>`;
+}
 function renderTopicGrid(){
-    topicGridEl.innerHTML = TOPICS.map(t => `
-        <button type="button" class="topic-card" data-topic="${t.id}" aria-pressed="${t.id === state.topic}">
-            <span class="tc-ico" aria-hidden="true">${t.ico}</span>
-            <span><span class="tc-t">${t.title}</span><span class="tc-d">${t.desc}</span></span>
-        </button>`).join('');
+    topicGridEl.classList.add('grouped');
+    topicGridEl.innerHTML = INTENT_CHAPTERS.map(ch =>
+        `<div class="topic-cat"><div class="topic-cat-h"><span class="tch-ico" aria-hidden="true">${ch.ico}</span>${ch.label}</div>`
+        + `<div class="topic-cat-grid">${ch.items.map(intentCardHTML).join('')}</div></div>`
+    ).join('');
 }
 topicGridEl.addEventListener('click', e => {
     const b = e.target.closest('.topic-card');
-    if(b) setTopic(b.dataset.topic);
+    if(!b) return;
+    const sub = b.dataset.sub || undefined;
+    setTopic(b.dataset.topic, sub);
+    // کاربر را به مرحله‌ی رمل‌زدن ببر؛ کارتِ انتخابی طلایی می‌ماند
+    const step = document.getElementById('stepCast');
+    if(step){ try{ step.scrollIntoView({ behavior:'smooth', block:'start' }); }catch(_){ step.scrollIntoView(); } }
 });
 
 function subLabel(t){
@@ -4929,24 +5223,15 @@ function subLabel(t){
     return o ? o[1] : '';
 }
 
+/* در ساختارِ صافِ جدید، هر زیرموضوع خودش یک کارت است؛ پس کادرِ جداگانه‌ی «نوع سؤال» لازم نیست. */
 function renderSubOpts(){
-    const t = topicById(state.topic);
-    if(!t.subs){ subOptsEl.classList.remove('show'); subOptsEl.innerHTML = ''; return; }
-    if(!state.sub[t.id]) state.sub[t.id] = t.subs.opts[0][0];
-    subOptsEl.innerHTML = `<span class="label">${t.ico} ${t.subs.label}</span><div class="seg">${
-        t.subs.opts.map(([v, l]) => `<button type="button" data-sub="${v}" aria-pressed="${state.sub[t.id] === v}">${l}</button>`).join('')
-    }</div>`;
-    subOptsEl.classList.add('show');
+    if(subOptsEl){ subOptsEl.classList.remove('show'); subOptsEl.innerHTML = ''; }
 }
-subOptsEl.addEventListener('click', e => {
-    const b = e.target.closest('[data-sub]');
-    if(b) setTopic(state.topic, b.dataset.sub);
-});
 
 function setTopic(id, sub){
     state.topic = topicById(id).id;
     if(sub) state.sub[state.topic] = sub;
-    topicGridEl.querySelectorAll('.topic-card').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.topic === state.topic)));
+    topicGridEl.querySelectorAll('.topic-card').forEach(b => b.setAttribute('aria-pressed', String(intentPressed(b.dataset.topic, b.dataset.sub || null))));
     renderSubOpts();
     updateTopicHint();
     if(currentCast){
@@ -5151,11 +5436,11 @@ function doCast(mothers, mode, opts = {}){
 function renderResultHeader(){
     const t = topicById(state.topic);
     const sl = subLabel(t);
-    $('resTitle').textContent = currentCast.niyat ? `«${currentCast.niyat}»` : 'نیت بدون متن';
+    $('resTitle').textContent = currentCast.niyat ? `«${currentCast.niyat}»` : window.t('نیت بدون متن');
     $('resMeta').innerHTML = `
-        <span class="pill">${t.ico} ${t.title}${sl ? ' — ' + sl : ''}</span>
-        <span class="pill ${currentCast.valid ? 'ok' : 'no'}">${currentCast.valid ? '✓ رمل معتبر' : '⚠ رمل باطل'}</span>
-        <span class="pill">امّهات: ${currentCast.m.map(i => houses[i - 1].shape).join('، ')}</span>`;
+        <span class="pill">${t.ico} ${window.t(t.title)}${sl ? ' — ' + window.t(sl) : ''}</span>
+        <span class="pill ${currentCast.valid ? 'ok' : 'no'}">${currentCast.valid ? window.t('✓ رمل معتبر') : window.t('⚠ رمل باطل')}</span>
+        <span class="pill">${window.t('امّهات')}: ${currentCast.m.map(i => houses[i - 1].shape).join('، ')}</span>`;
 }
 
 function chipHtml(h){
@@ -5171,13 +5456,13 @@ function renderTafsir(){
     const head = `
         <div class="tafsir-head">
             <span class="tafsir-ico" aria-hidden="true">${t.ico}</span>
-            <div><h2>تفسیر: ${t.title}</h2><div class="sub">${sl ? sl + ' · ' : ''}${t.desc}</div></div>
-            <a class="btn btn-sm learn-link" href="#learn/${lessonFor(t.id, state.sub[t.id])}">📖 این تفسیر چطور خوانده شد؟</a>
+            <div><h2>${window.t('تفسیر')}: ${window.t(t.title)}</h2><div class="sub">${sl ? window.t(sl) + ' · ' : ''}${window.t(t.desc)}</div></div>
+            <a class="btn btn-sm learn-link" href="#learn/${lessonFor(t.id, state.sub[t.id])}">${window.t('📖 این تفسیر چطور خوانده شد؟')}</a>
         </div>`;
     const others = `
         <div class="other-topics">
-            <div class="ot-label">همین رمل را برای موضوع دیگری بخوانید:</div>
-            <div class="chips">${TOPICS.map(x => `<button type="button" data-topic="${x.id}" aria-pressed="${x.id === t.id}">${x.ico} ${x.title}</button>`).join('')}</div>
+            <div class="ot-label">${window.t('همین رمل را برای موضوع دیگری بخوانید:')}</div>
+            <div class="chips">${TOPICS.map(x => `<button type="button" data-topic="${x.id}" aria-pressed="${x.id === t.id}">${x.ico} ${window.t(x.title)}</button>`).join('')}</div>
         </div>`;
 
     if(!currentCast.valid && !state.showInvalid){
@@ -5202,14 +5487,14 @@ function renderTafsir(){
 
     if(res.verdicts.length){
         html += `<div class="verdicts">${res.verdicts.map(v => `
-            <div class="verdict t-${v.tone || 'info'}"><span class="v-dot"></span><div class="v-txt">${chipsHtml(v.houses)}${faDigits(v.html)}</div></div>`).join('')}</div>`;
+            <div class="verdict t-${v.tone || 'info'}"><span class="v-dot"></span><div class="v-txt">${chipsHtml(v.houses)}${faDigits(window.trHtml(v.html))}</div></div>`).join('')}</div>`;
     }
     res.sections.forEach(s => {
         if(!s.items.length) return;
-        const head = `<span class="ts-ico">${s.ico}</span>${s.title}${s.tag ? `<span class="ts-tag">${s.tag}</span>` : ''}`;
+        const head = `<span class="ts-ico">${s.ico}</span>${window.t(s.title)}${s.tag ? `<span class="ts-tag">${window.t(s.tag)}</span>` : ''}`;
         const body = `${s.help ? `<div class="ts-help">${s.help}</div>` : ''}<div class="t-items">${s.items.map(x => `
-                <div class="t-item ${x.tone ? 't-' + x.tone : ''}"><span class="ti-mark"></span><div class="ti-body">${chipsHtml(x.houses)}${faDigits(x.html)}</div></div>`).join('')}</div>`;
-        html += s.fold ? `<details class="t-section t-fold"><summary><h3>${head}<span class="ts-open">باز کنید</span></h3></summary>${body}</details>`
+                <div class="t-item ${x.tone ? 't-' + x.tone : ''}"><span class="ti-mark"></span><div class="ti-body">${chipsHtml(x.houses)}${faDigits(window.trHtml(x.html))}</div></div>`).join('')}</div>`;
+        html += s.fold ? `<details class="t-section t-fold"><summary><h3>${head}<span class="ts-open">${window.t('باز کنید')}</span></h3></summary>${body}</details>`
                        : `<div class="t-section"><h3>${head}</h3>${body}</div>`;
     });
     if(!res.verdicts.length && !res.sections.some(s => s.items.length)){
@@ -5639,6 +5924,17 @@ const LESSONS = [
     <p>پایه‌ی رمل <b>زوج و فرد</b> و <b>عناصر</b> است، نه حرکت ستارگان. نظرهای نجومی (مقارنه، تثلیث و…) فقط در جاهای محدودی کمک می‌کنند و نباید کل زایچه را با آن‌ها معنی کرد.</p>
     <h2>پیشینه</h2>
     <p>در روایت‌ها این علم را به پیامبرانی چون ادریس و دانیال (ع) نسبت داده‌اند. خواجه نصیرالدین طوسی رساله‌ای در رمل دارد و بسیاری از عالمان آن را از علوم صحیح شمرده‌اند.</p>
+    <h2>کتاب‌ها و منابع</h2>
+    <p>این آموزش‌ها بر پایه‌ی سبک ابدح و چند کتاب کهن رمل تدوین شده است:</p>
+    <ul>
+        <li><b>الشجرة المثمرة</b> — در ضمیر، مطلوب و شرح مثال‌به‌مثالِ سیر نقطه.</li>
+        <li><b>انوار رمل</b> — دایره‌ی شیخ زناتی و بحث طالب و مطلوب.</li>
+        <li><b>منبع اصول رمل</b>، شیخ عبدالفتاح توخی.</li>
+        <li><b>المقالات و حلّ المشکلات</b> و <b>ذهب الابریز</b>، ابن‌زنبل محلی — معرفت اوتاد، سواقط و ضمیریابی.</li>
+        <li><b>سرخاب</b> — احکام خانه‌به‌خانه.</li>
+        <li>آثار <b>محمد کریم‌خان کرمانی</b> — درباره‌ی اثر نفْسِ رمّال و تفاوت دایره‌ها.</li>
+    </ul>
+    <p>برای خواندن درست، کتاب‌ها را با چند نسخه مقابله کنید؛ گاهی «مایل» به جای «زائل» یا «وتد» به جای «وتدالوتد» نوشته شده است.</p>
     ${callout('warn', 'جایی که رمل جواب نمی‌دهد', 'برای تعیین طول عمر رمل نزنید؛ عمر از اسرار الهی است و جواب رمل در این باب قابل اعتماد نیست.')}` },
 
 { id: 'niyat', group: 'شروع', ico: '🤲', title: 'نیت، آداب و اوقات', blurb: 'چطور بپرسیم، کی بزنیم، چه بخوانیم', kw: 'نیت سؤال آداب اوقات قاعده آیات روز نحس',
@@ -5659,6 +5955,10 @@ const LESSONS = [
         'برای یک سؤال چند قاعده را با هم در زایچه می‌گردند و به حکم‌های متناقض می‌رسند.'
     ])}
     ${callout('tip', 'راه درست', 'پیش از ریختن، موضوع و روش را معین کنید و معنی هر حالت را در ذهن بگذارید. مثلاً در سؤال سفر: شکل خارج بیاید سفر انجام می‌شود، داخل بیاید انجام نمی‌شود، ثابت یا منقلب بیاید بر حسب سعد و نحسش. در صفحه هم بهتر است موضوع را <b>پیش از</b> رمل زدن انتخاب کنید.')}
+    <h2>یک سبک را تا آخر دنبال کنید</h2>
+    <p>هر دایره (ابدح، بزدح، شیخ زناتی، سکن…) میزان و چینش خودش را دارد؛ یک شکل در یک دایره قوی و در دایره‌ی دیگر ضعیف است، و اوتاد و سعد و نحس در هر سبک فرق می‌کند. اگر برای یک سؤال دو دایره را قاطی کنید به حکم‌های متناقض می‌رسید. پس یک سبک را انتخاب کنید و تا آخر با همان بخوانید؛ گفته‌اند نفْسِ رمّال هم در درستی حکم اثر دارد. سبک این صفحه <b>ابدح</b> است.</p>
+    ${callout('warn', 'قرعه‌ی دیگران', 'برای اینکه حکم درست دربیاید، کسی که قرعه را زده باید با همان سبکی که شما می‌خوانید نیت کرده باشد. قرعه‌ای را که دیگری با سبک نامعلوم زده و فرستاده فقط برای تمرین بخوانید، نه برای حکم قطعی. بهتر است خودتان برای سائل رمل بزنید.')}
+    <p>نیت باید پیش از قرعه در دل <b>مستقر</b> شود؛ خوب است مدتی (دست‌کم یک شبانه‌روز) ذهن بر همان خواسته متمرکز باشد، مگر کسی که نفْسش قوی است و زودتر به استقرار می‌رسد.</p>
     <h2>آداب</h2>
     ${steps([
         'جای پاک، طهارت ظاهر و باطن، نشستن رو به قبله با حضور قلب.',
@@ -5667,6 +5967,7 @@ const LESSONS = [
     ])}
     <h2>اوقات</h2>
     <p>بهترین وقت <b>بین‌الطلوعین</b> است. در باد و طوفان و هوای ابری، و در روزهای قمر در عقرب رمل نزنید.</p>
+    ${callout('warn', 'قمر در عقرب و قلب عقرب', 'منظور از «قمر در عقرب» عبورِ ماه از برج عقرب در منطقةالبروج است، نه فقط لحظه‌ی رسیدن به ستاره‌ی <b>قلب عقرب</b> (آنتارس) که تنها حدود دو سه درجه از این برج است. تقویم‌ها قمر در عقرب را بر پایه‌ی بروج می‌دهند، اما تاریخِ شمسیِ جلالی و جمالی و قمری با هم فرق می‌کنند؛ برای پرهیز، به زمانِ نجومیِ قمر در برج عقرب نگاه کنید نه صرفِ یک روزِ ثابت در تقویم.')}
     ${table(['روزهای ماه قمری', 'حال'], [
         ['۱، ۲، ۶، ۹، ۱۲، ۱۳، ۱۹، ۲۰، ۲۵، ۲۶، ۲۷، ۳۰', 'نیک'],
         ['۴، ۱۰، ۱۱، ۱۴، ۱۵، ۱۷، ۱۸، ۲۴، ۲۸', 'میانه'],
@@ -5683,6 +5984,7 @@ const LESSONS = [
     <p class="lead">هر شکل رمل چهار سطر دارد و هر سطر یا یک نقطه است یا دو نقطه. با چهار سطر و دو حالت، دقیقاً ۱۶ شکل ساخته می‌شود.</p>
     <h2>سطرها و عنصرها</h2>
     <p>سطرهای هر شکل از بالا به پایین به چهار عنصر تعلق دارند: <span class="kw">۱. آتش</span> <span class="kw">۲. باد</span> <span class="kw">۳. آب</span> <span class="kw">۴. خاک</span>.</p>
+    ${callout('tip', 'یادیار «نَهمَت»', 'ترتیبِ عنصرِ سطرها را با واژه‌ی <b>نَهمَت</b> به یاد بسپارید؛ حرف‌هایش نامِ عربیِ همان چهار عنصر به ترتیب‌اند: <b>ن</b>ار (آتش)، <b>ه</b>وا (باد)، <b>م</b>اء (آب)، <b>ت</b>راب (خاک). همین ترتیب در گروه‌های چهارتاییِ خانه‌ها و در ردیابیِ نقطه هم به کار می‌رود.')}
     <ul>
         <li><b>•</b> (یک نقطه) = <b>فرد</b>؛ در این صفحه «باز» هم گفته می‌شود.</li>
         <li><b>••</b> (دو نقطه) = <b>زوج</b> یا «خط»؛ «بسته» هم گفته می‌شود.</li>
@@ -5690,6 +5992,7 @@ const LESSONS = [
     <p>مثلاً ${ST('لحیان')} این‌طور است: آتش • ، باد •• ، آب •• ، خاک •• .</p>
     <h2>جدول ۱۶ شکل (به ترتیب دایره‌ی ابدح)</h2>
     ${table(['#', 'نقطه‌ها', 'شکل', 'عنصر', 'سعد/نحس', 'نوع', 'عضو بدن'], houses.map((h, i) => [faDigits(i + 1), `<pre class="dots">${h.pattern}</pre>`, `<b>${h.shape}</b>`, h.element, h.fortune, h.boundary, h.organ]))}
+    ${callout('', 'نام‌های دیگر شکل‌ها', 'یک شکل گاهی چند نام دارد: «فرح» را «جودله» و «کوسج» هم می‌گویند، «لحیان» را «احیان»، و «عتبه الداخل» را «رایةالفرح» (پرچم شادی). در کتاب‌های گوناگون این نام‌ها را خواهید دید.')}
     <h2>چهار گروه عنصری</h2>
     <p>این گروه‌ها در بیشتر قاعده‌ها (بیماری، سحر، جهت، غائب) به کار می‌روند:</p>
     ${table(['عنصر', 'شکل‌ها', 'جهت (در قاعده‌ی شهر)'], [
@@ -5766,6 +6069,8 @@ const LESSONS = [
         '<b>قاضی (خانه‌ی ۱۵):</b> ۱۳ × ۱۴.',
         '<b>قاضی‌الفصل یا لسان‌الامر (خانه‌ی ۱۶):</b> ۱۵ × ۱ (قاضی در امّ اول).'
     ])}
+    ${callout('', 'بنات ساخته نمی‌شوند', 'چهار بنت (خانه‌ی ۵ تا ۸) با ضرب و از دو شکل به دست نمی‌آیند؛ آن‌ها همان امّهات‌اند که جای سطر و ستونشان عوض شده (خواندن افقی). پس هیچ شکل تازه‌ای تولید نمی‌شود. تولیدِ واقعی از خانه‌ی ۹ به بعد است، آن هم با طرحِ دو شکل یا بیشتر، نه یک شکل.')}
+    ${callout('tip', 'ابدح یعنی ۱، ۲، ۴، ۸', 'نام ابدح از ا=۱، ب=۲، د=۴، ح=۸ است؛ هر پایه دو برابرِ پیشین (باینری). ساختِ خانه‌ها بر همین الگوست: یک سطر/ستون (امّهات و بنات)، دو سطر/ستون (۹ تا ۱۲)، چهار (۱۳ و ۱۴) و هشت (۱۵). عنصری که در یک شکل دو نقطه دارد «عنصر مضاعف» نامیده می‌شود.')}
     <h2>مثال کامل</h2>
     <p>امّهات: ${STs(EXAMPLE_MOTHERS)}</p>
     ${table(['خانه', 'از کجا', 'نقطه‌ها', 'شکل'], [
@@ -5852,7 +6157,7 @@ const LESSONS = [
     ])}
     ${callout('tip', 'در صفحه', 'زیر هر تفسیر، بخش «👁️ شواهد» همین کار را برای خانه‌ی اصلی موضوع انجام می‌دهد.')}` },
 
-{ id: 'batin', group: 'پایه‌ها', ico: '🔮', title: 'باطن رمل', blurb: 'ضرب هر خانه در صاحبش در دایره‌ی ابدح', kw: 'باطن ابدح',
+{ id: 'batin', group: 'ظاهر و باطن', ico: '🔮', title: 'ظاهر و باطن رمل', blurb: 'ضرب هر خانه در صاحبش در دایره‌ی ابدح', kw: 'باطن ظاهر ابدح',
   body: () => {
     const ex = exampleCast();
     return `
@@ -5888,9 +6193,12 @@ const LESSONS = [
         'اگر دو خانه‌ی سازنده در آن سطر مقدار یکسان دارند، به خانه‌ی اولِ جفت بروید (مثلاً از ۱۵ به ۱۳).',
         'این کار را تا رسیدن به یکی از خانه‌های ۱ تا ۸ (امّهات یا بنات) ادامه دهید. آن‌جا مقصد نقطه است.'
     ])}
+    ${callout('', 'سیر عرضی و طولی', 'اگر نقطه از امّهات (۱ تا ۴) به سوی بنات (۵ تا ۸) برود، سیرش «عرضی» است و اگر از بنات به سوی امّهات برگردد «طولی». این دو نام فقط جهت حرکت را می‌گویند و در حکم تفاوتی نمی‌سازند.')}
+    ${callout('', 'راه شمارشی یافتن خانه‌ی ضمیر (ابن‌زنبل محلی)', 'اگر ضمیر را نمی‌دانید، شکل طالع (خانه‌ی ۱) را در دایره‌ی ابدح پیدا کنید و از شماره‌ی آن تا خانه‌ی یک بشمارید؛ عددی که به دست می‌آید خانه‌ی ضمیر است. مثلاً اگر در طالع «انکیس» (شکل ۸ ابدح) باشد، از ۸ تا ۱ (۸، ۹، …، ۱۶، ۱) ده خانه می‌شود: ضمیر خانه‌ی ۱۰ است. ابن‌زنبل محلی و خواجه طوسی این شمارش را بسیار دقیق دانسته‌اند. برای یافتن خانه‌ی ضمیر فقط می‌شماریم؛ مطلوب‌گیری نمی‌کنیم.')}
     <h2>۳. مطلوب</h2>
     <p>عنصر نقطه‌ی حکم و شکلِ خانه‌ای که نقطه به آن رسیده را بگیرید و در جدول زیر، در ردیف همان عنصر، <b>شکل بعدی</b> را پیدا کنید؛ آن شکل «مطلوب» است. اگر نقطه به «طریق» برسد، مطلوب ندارد و حکم منقلب است. اگر مطلوب خودش «طریق» شود هم حکم منقلب است.</p>
     ${table(['عنصر نقطه', 'توالی شکل‌ها (هر شکل ← شکل بعدی مطلوب آن است)'], Object.entries(matlubCycles).map(([el, cyc]) => [el, cyc.map(ST).join(' ← ')]))}
+    ${callout('', 'سه نوع مطلوب', 'آنچه این‌جا می‌گیریم «مطلوب عنصری» است: شکلِ بعدیِ همان عنصر در توالی بالا. دو نوع دیگر هم هست: «مطلوب بیتی» که در آن نیمه‌ی راستِ خانه‌ها (۱، ۲، ۳، ۴، ۹، ۱۰، ۱۳) خانه‌های طالب و نیمه‌ی چپ (۵، ۶، ۷، ۸، ۱۱، ۱۲، ۱۴) خانه‌های مطلوب‌اند؛ و «مطلوب شکلی» که هفتمین شکل بعد از شکلِ سؤال در دایره‌ی شیخ زناتی است. اگر نقطه‌ی حکم خط (زوج) بود نه نقطه، به جای شکل بعدی دنبال «مطلوب زوجی» همان عنصر بگردید (در این حالت جماعت را اولِ توالی بگذارید).')}
     <h2>۴. حصول یا لا حصول</h2>
     ${steps([
         'مطلوب را در ۱۶ خانه‌ی ظاهر (و باطن) جست‌وجو کنید.',
@@ -5941,7 +6249,7 @@ const LESSONS = [
         'اگر مطلوب در چند خانه آمده، به ترتیب مرکز موافق، مصادق، مسالم و مخالف یکی را ملاک بگیرید.',
         'همان نقطه را در صاحب آن خانه (شکل جایگاه خانه در ابدح) ضرب کنید: اگر نقطه باز بماند <b>حصول</b> است و اگر به خط تبدیل شود (بسته شود) <b>لاحصول</b>.',
         'اگر مطلوب در ظاهر نبود، باطن را ببینید. اگر در باطن هم نبود، به جایگاه خود مطلوب در ابدح بروید و نقطه را در شکلی که آن‌جا نشسته ضرب کنید.',
-        'قوت و زمان: حکم در مرکز موافق یا مصادق قوی است. در وتد زود (آحاد)، در مایل به عشرات، و در زایل با تأخیر و سختی.'
+        'قوت و زمان: حکم در مرکز موافق یا مصادق قوی است. مرتبه‌ی خانه واحد عدد را می‌دهد: وتد آحاد (زود)، مایل عشرات، زایل مئات (با تأخیر و سختی) و وتدالوتد الوف.'
     ])}
     ${callout('tip', 'نمونه', 'خانه‌ی ضمیر و مطلوب مسالم بودند، پس سؤال از نگرانی بود؛ مطلوب در مایل بود، پس نگرانی میانه بود. نقطه‌ی حکم بسته شد، پس لاحصول؛ در مرکز مصادق، پس لاحصول قوی. نقطه در مایل بسته شد (عشرات) و خانه وتد بود (آحاد): نگرانی در کمتر از ده روز رفع می‌شود.')}
     <h2>۵. حالت شکل حکم</h2>
@@ -6162,6 +6470,7 @@ const LESSONS = [
     ${table(['حاصل ضرب', 'نسبت', 'یعنی'], [[ST('لحیان'), 'نظر', 'دیدن و توجه'], [ST('حمره'), 'نطق', 'گفتگو'], [ST('بیاض'), 'اتصال', 'رسیدن طالب به مطلوب، وصال'], [ST('انکیس'), 'انفصال', 'جدایی و دوری']])}
     <p>برای پیدا کردن «نظرِ» هر شکل، آن را در ${ST('لحیان')} ضرب (طرح) کنید؛ به همین دلیل لحیان را میزانِ نظر می‌گویند. مثلاً قبض‌الخارج × لحیان = بیاض، پس «بیاض نظرِ قبض‌الخارج است». نطق هر شکل همین‌طور از ضرب در حمره، اتصالش از ضرب در بیاض و انفصالش از ضرب در انکیس به دست می‌آید. اگر حاصل ضرب دو شکل ${ST('طریق')} شود، هر نقطه‌شان برعکس دیگری است: <b>تقابل تام</b>، یعنی ضدیت کامل.</p>
     <p>به رأی طوخی، اگر نظرِ شکل در زایچه باشد، آن شخص یا چیز را می‌بیند یا دیده است. اگر نطقش باشد با او حرف می‌زند، اگر اتصالش باشد وصال حاصل می‌شود و علتش از شکل اتصال پیداست، و اگر انفصالش باشد جدایی است و علتش از همان شکل. صفحه این چهار را برای شکل خانه‌ی اصلی در زایچه جست‌وجو می‌کند.</p>
+    ${callout('tip', 'کدام‌شان معتبرتر است؟', 'این چهار هم‌وزن نیستند. <b>نظر</b> از همه قوی‌تر است و صدق و کذب ندارد: آنچه دیده شده دیده شده، پس نشانه‌اش قطعی است. <b>نطق</b> (گفتگو) ممکن است راست باشد یا دروغ؛ تنها خبر می‌دهد و باید با شواهد دیگر سنجید. <b>اتصال</b> و <b>انفصال</b> خودِ رسیدن یا جداییِ کار را می‌گویند و وزنشان میان این دو است. پس اگر نشانه‌ها ناسازگار شدند، نظر را بر نطق، و اتصال/انفصالِ روشن را بر نطقِ تنها مقدم بدارید.')}
     <p>نظر فقط «دیدن» نیست؛ هر چیزی است که آشکار و روشن می‌شود: علم، راز پنهان، مال گم‌شده. بر پایه‌ی رأی طوخی، طبع شکل‌ها هم از حالتشان است: خارج آتشی، داخل آبی، منقلب بادی و ثابت خاکی.</p>
     <p>صفحه خانه‌ی ۱ را در خانه‌ی اصلی ضرب می‌کند و اگر یکی از این چهار بیاید می‌گوید. تقابل تام خانه‌ی اصلی با روبه‌رویش، یا طالع با عاقبت (۱۶)، دلیل قوی بر نرسیدن است. پیوند شواهد ۱۳ تا ۱۵ با شکل خانه‌ی اصلی هم بررسی می‌شود. برای جواب کلی هم «شکلِ اتصالِ طالع» را پیدا می‌کند: شکلی که اگر در طالع ضرب شود بیاض بدهد (یعنی طالع × بیاض). جایی که این شکل آمده، راه رسیدن به مراد است.</p>
     <h2>۴. نحس در خانه‌ای که صاحبش سعد است</h2>
@@ -6224,6 +6533,12 @@ const LESSONS = [
         'عدد هر واحد را از جدول عدد شکل‌ها بردارید و همه را جمع بزنید.'
     ])}
     ${callout('', 'در صفحه', 'موضوع «کی برآورده می‌شود» واحدهای زمان را از هر سه راه نشان می‌دهد. عدد دقیق هر شکل هنوز در صفحه نیامده است.')}
+    <h2>روش لسان (تاریخ با رمل)</h2>
+    ${steps(['خانه‌ی اول را در خانه‌ی مقصود ضرب کنید؛ شکل حاصل را «لسان» گویند.', 'ببینید لسان در زایچه کجا آمده: در امهات (۱ تا ۴) از <b>روز</b>، در بنات (۵ تا ۸) از <b>ماه</b> و در خانه‌های ۹ تا ۱۶ از <b>سال</b> خبر می‌دهد.', 'عدد را از جدول زیر بخوانید؛ هر جفت شکل به یک کوکب منسوب است.'])}
+    ${table(['کوکب', 'شکل‌ها', 'روز', 'ماه', 'سال'], LESAN_TBL.map(r => [r[0], r[1].map(ST).join(' '), r[2][0], r[2][1], r[2][2]]))}
+    <h3>ماه قمری برآمدن کار</h3>
+    ${table(['شکل‌ها', 'ماه'], LESAN_MONTHS.map(r => [r[0].map(ST).join(' '), r[1].join('، ')]))}
+    <p>مثال از کتاب: رملی برای غایبی که در خارج بود زده شد؛ لسان در خانه‌ی دوازدهم آمد، پس گفته شد یک سال تا پانزده ماه.</p>
     ${exampleBlock('when', '15', [15, 16])}
     <h2>عدد صغیر و وسیط: چند روز؟</h2>
     <p>هر شکل دو عدد دارد. <b>عدد صغیر</b> جمع وزن سطرهای تک‌نقطه با وزن‌های ۱، ۲، ۳، ۴ است (مثلاً قبض‌الداخل ۶). <b>عدد وسیط</b> همان عدد ابدح است، یعنی وزن‌های ۱، ۲، ۴، ۸ (و برابر شماره‌ی جایگاه شکل در ابدح). برای خانه‌ی مقصود، چهار خانه‌ی هم‌ستونش را بگیرید (مثلاً برای پول ۲، ۶، ۱۰، ۱۴). جمع عددهای صغیرشان کمترین و جمع عددهای وسیطشان بیشترین مدت است. نمونه: صغیرها ۷+۶+۳+۹ = ۲۵ و وسیط‌ها ۱۱+۷+۳+۱۴ = ۳۵ ← ۲۵ تا ۳۵ روز.</p>
@@ -6234,7 +6549,7 @@ const LESSONS = [
     <h2>چند قاعده‌ی دیگر</h2>
     ${steps([
         'آمدن غائب از خانه‌ی ۹: اگر شکلش از شکل‌های روز است حکم روز کنید، از شکل‌های هفته حکم هفته، و همین‌طور ماه و سال.',
-        'در روش ابدح، اگر نقطه‌ی حکم در مایل بسته شود عدد از عشرات است و اگر خانه از اوتاد باشد، از آحاد.',
+        'در روش ابدح، مرتبه‌ی خانه واحد عدد را می‌دهد: وتد (اوتاد) آحاد، مایل عشرات، زایل مئات و وتدالوتد (شواهد) الوف.',
         'شمار حروف اسم: صاحب طالع (در ابدح لحیان) در هر خانه‌ای نشسته باشد، نام همان‌قدر حرف دارد.'
     ])}` },
 
@@ -6601,7 +6916,7 @@ const LESSONS = [
     ])}
     <h2>آمدن غائب</h2>
     <p>نوع شکل خانه‌ی ۹ زمان آمدن را می‌گوید (روز، هفته، ماه، سال؛ درس «زمان برآمدن کار»).</p>
-    ${exampleBlock('travel', null, [1, 4, 7, 10, 9, 3])}` },
+    ${exampleBlock('missing', 'go', [1, 4, 7, 10, 9, 3])}` },
 
 { id: 'hopes', group: 'موضوع‌ها', ico: '🤝', title: 'دوستان، حاجت، زندان و علم', blurb: 'خانه‌های ۱۱، ۱۲ و ۹', kw: 'دوست دوستان امید حاجت زندان حبس رهایی علم تحصیل درس', topic: 'other', sub: 'h11',
   body: () => `
@@ -6810,7 +7125,7 @@ const LESSONS = [
     <p>اگر نقطه از جای خود به جای دیگر نقل کند، مثل آتش از ۵ به ۴ یا باد از ۶ به ۸، آن کار میسر نمی‌شود.</p>` },
 ];
 if(window.ABDAH_EXT) LESSONS.push(...window.ABDAH_EXT.lessons);
-const LESSON_GROUPS = ['شروع', 'پایه‌ها', 'پیشرفته', 'موضوع‌ها', 'شجره و ثمره', ...(window.ABDAH_EXT ? window.ABDAH_EXT.groups : [])];
+const LESSON_GROUPS = ['شروع', 'پایه‌ها', 'پیشرفته', 'ظاهر و باطن', 'شجره و ثمره', ...(window.ABDAH_EXT ? window.ABDAH_EXT.groups : []), 'موضوع‌ها'];
 const lessonById = id => LESSONS.find(l => l.id === id);
 
 /* آموزش مربوط به موضوع و زیرگزینه‌ی فعلی */
@@ -6936,6 +7251,16 @@ if('serviceWorker' in navigator){
         });
     });
 }
+
+/* باز-ترسیم نتیجه هنگام تغییر زبان (تا جمله‌های حکم هم ترجمه شوند) */
+document.addEventListener('i18n:changed', () => {
+    try {
+        if (resultsEl && resultsEl.classList.contains('show')) {
+            renderResultHeader(); renderTafsir(); renderShield(); renderBatinShield();
+            try { renderExt(); } catch (e) {}
+        }
+    } catch (e) { console.error(e); }
+});
 </script>
 <script src="saad.js" defer></script>
 </body>
