@@ -803,6 +803,32 @@ img, svg{ -webkit-user-drag:none; user-drag:none; pointer-events:none; }
 .card svg, .shield-trace-svg, .zh-line-svg{ pointer-events:none; }
 @media print{ body{ display:none !important; } }
 @media (max-width:760px){ .tabs a{ min-width:56px; } }
+/* دکمه‌ی طلایی در هدر تیره‌ی نتیجه */
+.res-actions .btn-gold{ background:linear-gradient(135deg,#e9c46a,#c99a3c); border-color:#c99a3c; color:#2a2008; font-weight:800; }
+/* مودال استخراج تفسیر تمیز */
+.exx-ov{ position:fixed; inset:0; z-index:2200; background:rgba(8,12,22,.55); display:flex; align-items:flex-end; justify-content:center; }
+.exx-ov[hidden]{ display:none; }
+.exx-sheet{ width:100%; max-width:620px; max-height:92vh; display:flex; flex-direction:column; background:var(--bg); border:1px solid var(--line); border-radius:20px 20px 0 0; box-shadow:0 -10px 40px rgba(0,0,0,.3); padding:16px 16px 18px; animation:langUp .2s ease; }
+@media (min-width:640px){ .exx-ov{ align-items:center; } .exx-sheet{ border-radius:20px; } }
+.exx-hd{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.exx-hd h2{ margin:0; font-size:18px; font-weight:900; }
+.exx-x{ flex:none; width:34px; height:34px; border-radius:10px; border:1px solid var(--line-2); background:var(--surface-2); color:var(--ink); font-size:20px; line-height:1; cursor:pointer; }
+.exx-sub{ margin:8px 0 10px; color:var(--muted); font-size:13px; line-height:1.7; }
+.exx-tools{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
+.exx-tbtn{ border:1px solid var(--line-2); background:var(--surface); color:var(--ink); border-radius:999px; padding:5px 12px; font:inherit; font-size:12.5px; font-weight:700; cursor:pointer; }
+.exx-tbtn:hover{ border-color:var(--gold-2); }
+.exx-opt{ margin-inline-start:auto; display:flex; align-items:center; gap:6px; font-size:13px; font-weight:700; cursor:pointer; }
+.exx-pick{ overflow:auto; flex:1; margin:0 -4px; padding:0 4px; }
+.exx-cat{ margin-bottom:12px; }
+.exx-cat-h{ display:flex; align-items:center; gap:6px; font-size:12px; font-weight:800; color:var(--muted); margin:0 2px 7px; }
+.exx-cat-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:7px; }
+.exx-it{ display:flex; align-items:center; gap:8px; padding:9px 11px; border:1.5px solid var(--line); border-radius:12px; background:var(--surface); font-size:13.5px; font-weight:700; cursor:pointer; }
+.exx-it input{ flex:none; width:17px; height:17px; accent-color:var(--gold); }
+.exx-it:has(input:checked){ border-color:var(--gold); background:var(--gold-soft); }
+.exx-ft{ display:flex; gap:10px; margin-top:12px; }
+.exx-ft .btn{ flex:1; }
+.exx-preview{ margin-top:12px; max-height:46vh; overflow:auto; white-space:pre-wrap; background:var(--surface-2); border:1px solid var(--line-2); border-radius:14px; padding:14px; font-size:13.5px; line-height:1.95; }
+.exx-preview[hidden]{ display:none; }
 </style>
 </head>
 
@@ -902,6 +928,7 @@ img, svg{ -webkit-user-drag:none; user-drag:none; pointer-events:none; }
             <div class="res-title" id="resTitle"></div>
             <div class="res-meta" id="resMeta"></div>
             <div class="res-actions">
+                <button type="button" class="btn btn-sm btn-gold" id="extractBtn">📤 استخراج تفسیر تمیز</button>
                 <button type="button" class="btn btn-sm" id="shareBtn">🔗 کپی لینک این رمل</button>
                 <button type="button" class="btn btn-sm" id="copyTextBtn">📋 کپی متن تفسیر</button>
                 <button type="button" class="btn btn-sm" id="newCastBtn">↺ رمل جدید</button>
@@ -956,6 +983,28 @@ img, svg{ -webkit-user-drag:none; user-drag:none; pointer-events:none; }
         <div class="panel anchor" id="extCard" style="display:none;"></div>
     </div>
 </section>
+
+<!-- مودال استخراج تفسیر تمیز -->
+<div class="exx-ov" id="extractModal" hidden>
+    <div class="exx-sheet" role="dialog" aria-modal="true" aria-labelledby="exxTitle">
+        <div class="exx-hd">
+            <h2 id="exxTitle">📤 استخراج تفسیر تمیز</h2>
+            <button type="button" class="exx-x" id="extClose" aria-label="بستن">×</button>
+        </div>
+        <p class="exx-sub">موضوع‌هایی را که می‌خواهید در متن بیایند انتخاب کنید؛ سپس متنِ تمیز را کپی کنید تا در پیام‌رسان بفرستید، یا همین‌جا بخوانید.</p>
+        <div class="exx-tools">
+            <button type="button" class="exx-tbtn" id="extAll">انتخاب همه</button>
+            <button type="button" class="exx-tbtn" id="extNone">هیچ‌کدام</button>
+            <label class="exx-opt"><input type="checkbox" id="extBesm" checked> بسم‌الله و مقدمه</label>
+        </div>
+        <div class="exx-pick" id="extPick"></div>
+        <div class="exx-ft">
+            <button type="button" class="btn" id="extShow">👁 خواندن</button>
+            <button type="button" class="btn btn-gold" id="extCopy">📋 کپی متن</button>
+        </div>
+        <div class="exx-preview" id="extPreview" hidden></div>
+    </div>
+</div>
 
 <!-- ============================ آموزش ============================ -->
 <section class="view" id="view-learn" aria-label="آموزش">
@@ -1053,7 +1102,7 @@ img, svg{ -webkit-user-drag:none; user-drag:none; pointer-events:none; }
 
 <footer>
     <p style="margin:0;">&copy; ۲۰۲۵ نیت‌رمل — بر پایه‌ی دایره‌ی ابدح، تدوین: <strong>محمود خاوری</strong> (گروه آموزشی راقیون) · <a href="https://raqiyoun.github.io/ABDAH/" target="_blank" rel="noopener">دایره‌ی ابدح و منسوبات آن</a></p>
-    <p style="margin:4px 0 0;font-size:11px;opacity:.7;">نسخه <span class="app-ver">v16.1</span></p>
+    <p style="margin:4px 0 0;font-size:11px;opacity:.7;">نسخه <span class="app-ver">v16.4</span></p>
 </footer>
 
 <script src="abdah-ext.js"></script>
@@ -5546,6 +5595,102 @@ function startNewCast(){
     setTimeout(() => niyatInput.focus({ preventScroll: true }), 400);
 }
 
+/* ======================================================================
+   استخراج تفسیر تمیز: چند موضوع را انتخاب کن و متنِ آماده‌ی اشتراک بگیر
+   ====================================================================== */
+function intentInfo(topic, sub){
+    for(const ch of INTENT_CHAPTERS){
+        for(const [tp, sb, title, ico] of ch.items){
+            if(tp === topic && (sb || null) === (sub || null)) return { title, ico };
+        }
+    }
+    const t = topicById(topic);
+    let title = t.title;
+    if(sub && t.subs){ const o = t.subs.opts.find(x => x[0] === sub); if(o) title += ' — ' + o[1]; }
+    return { title, ico: t.ico };
+}
+function cleanInterpText(topicId, sub){
+    const res = runInterpretation(topicId, sub);
+    const lines = [];
+    res.verdicts.forEach(v => { const s = stripHtml(v.html); if(s) lines.push('• ' + s); });
+    res.sections.forEach(s => {
+        if(!s.items.length) return;
+        const items = s.items.map(x => stripHtml(x.html)).filter(Boolean);
+        if(!items.length) return;
+        lines.push('', '◆ ' + s.title);
+        items.forEach(x => lines.push('• ' + x));
+    });
+    return lines.join('\n').trim();
+}
+function buildMultiText(sels, withBesm){
+    const out = [];
+    if(withBesm){
+        out.push('﷽');
+        out.push('');
+        const names = sels.map(s => intentInfo(s.topic, s.sub).title);
+        let intro = 'این تفسیر از همین قرعه‌ی رمل استخراج شده است';
+        if(currentCast && currentCast.niyat) intro += '؛ نیت: «' + currentCast.niyat + '»';
+        out.push(intro + '.');
+        out.push('موضوع‌های این تفسیر: ' + names.join(' · ') + '.');
+        if(currentCast){
+            out.push('امّهات: ' + currentCast.m.map(i => houses[i - 1].shape).join('، ') + (currentCast.valid ? '' : ' (رمل باطل)'));
+        }
+        out.push('');
+    }
+    sels.forEach(s => {
+        const info = intentInfo(s.topic, s.sub);
+        out.push('━━━━━━━━━━━━━━━━');
+        out.push((info.ico ? info.ico + ' ' : '') + info.title);
+        out.push('━━━━━━━━━━━━━━━━');
+        out.push(cleanInterpText(s.topic, s.sub));
+        out.push('');
+    });
+    out.push('— نیت‌رمل (رمل ابدح) —');
+    return out.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+}
+function renderExtractPick(){
+    const curTopic = state.topic, curSub = state.sub[curTopic] || null;
+    $('extPick').innerHTML = INTENT_CHAPTERS.map(ch =>
+        `<div class="exx-cat"><div class="exx-cat-h"><span aria-hidden="true">${ch.ico}</span>${ch.label}</div>`
+        + `<div class="exx-cat-grid">${ch.items.map(([tp, sb, title, ico]) => {
+            const checked = (tp === curTopic && (sb || null) === (curSub || null)) ? ' checked' : '';
+            return `<label class="exx-it"><input type="checkbox" data-xt="${tp}" data-xs="${sb || ''}"${checked}><span>${ico} ${title}</span></label>`;
+        }).join('')}</div></div>`
+    ).join('');
+}
+function collectExtractSelections(){
+    return [...$('extPick').querySelectorAll('input:checked')].map(i => ({ topic: i.dataset.xt, sub: i.dataset.xs || undefined }));
+}
+function openExtract(){
+    if(!currentCast){ toast('اول رمل بزنید.'); return; }
+    if(!currentCast.valid && !state.showInvalid){ toast('این رمل باطل است؛ تفسیری نیست.'); return; }
+    renderExtractPick();
+    const pv = $('extPreview'); pv.hidden = true; pv.textContent = '';
+    $('extractModal').hidden = false;
+    document.documentElement.style.overflow = 'hidden';
+}
+function closeExtract(){ $('extractModal').hidden = true; document.documentElement.style.overflow = ''; }
+$('extractBtn').addEventListener('click', openExtract);
+$('extClose').addEventListener('click', closeExtract);
+$('extractModal').addEventListener('click', e => { if(e.target === $('extractModal')) closeExtract(); });
+document.addEventListener('keydown', e => { if(e.key === 'Escape' && !$('extractModal').hidden) closeExtract(); });
+$('extAll').addEventListener('click', () => $('extPick').querySelectorAll('input').forEach(i => i.checked = true));
+$('extNone').addEventListener('click', () => $('extPick').querySelectorAll('input').forEach(i => i.checked = false));
+$('extCopy').addEventListener('click', async () => {
+    const sels = collectExtractSelections();
+    if(!sels.length){ toast('حداقل یک موضوع را انتخاب کنید.'); return; }
+    const ok = await copyToClipboard(buildMultiText(sels, $('extBesm').checked));
+    toast(ok ? 'متن تمیز کپی شد ✅ حالا در پیام‌رسان پیست کنید' : 'کپی نشد');
+});
+$('extShow').addEventListener('click', () => {
+    const sels = collectExtractSelections();
+    if(!sels.length){ toast('حداقل یک موضوع را انتخاب کنید.'); return; }
+    const pv = $('extPreview');
+    pv.textContent = buildMultiText(sels, $('extBesm').checked);
+    pv.hidden = false;
+    pv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+});
+
 /* ---------- لینک اشتراک‌گذاری ---------- */
 let currentShareUrl = '';
 const CANONICAL_PAGE_URL = 'https://raqiyoun.github.io/raml/';
@@ -6516,7 +6661,52 @@ const LESSONS = [
         ['مقابله', 'روبه‌رو', '۱۸۰', 'دشمنی کامل', '۱ و ۷']
     ])}
     <p>خانه‌هایی که هیچ‌یک از این نظرها را با هم ندارند (مثل ۱ با ۲، ۶، ۸ و ۱۲) <b>ساقط</b>اند.</p>
-    ${callout('warn', 'اندازه نگه دارید', 'نظرات بیشتر در سیر نقطه و سنجش درصدی به کار می‌آیند. کل زایچه را با آن‌ها معنی نکنید؛ خانه‌ی اصلی و شواهد مقدم‌اند.')}` },
+    ${callout('warn', 'اندازه نگه دارید', 'نظرات بیشتر در سیر نقطه و سنجش درصدی به کار می‌آیند. کل زایچه را با آن‌ها معنی نکنید؛ خانه‌ی اصلی و شواهد مقدم‌اند.')}
+    ${callout('tip', 'دو گونه اتصال', 'این نظرهای نجومی (مقارنه تا مقابله) «اتصالاتِ وضعی»اند. گونه‌ی دقیق‌تری به نام <b>اتصالاتِ صوری</b> هم هست که با سلطان‌ها (نظر، نطق، اتصال، انفصال) گرفته می‌شود و در درس بعد آمده؛ استاد آن را بر اتصالات وضعی مقدم می‌دارد.')}` },
+
+{ id: 'soltans', group: 'پیشرفته', ico: '👁️', title: 'نظر، نطق، اتصال و انفصال', blurb: 'چهار سلطان و میزانشان: لحیان، حمره، بیاض، انکیس', kw: 'نظر نطق اتصال انفصال سلطان لحیان حمره بیاض انکیس نهمت طوخی طبع صدق کذب طرح صوری',
+  body: () => `
+    <p class="lead">هر شکل چهار سطر دارد و هر سطر یک عنصر است؛ از هر عنصر یک «سلطان» برمی‌خیزد که با آن، نسبتِ هر شکل را می‌سنجیم. ترتیب عناصر را با واژه‌ی <b>نَهمَت</b> به یاد می‌آوریم: <b>ن</b>ار (آتش)، <b>ه</b>وا (باد)، <b>م</b>اء (آب)، <b>ت</b>راب (خاک).</p>
+    <h2>طبعِ شکل‌ها (رأی طوخی)</h2>
+    <p>جدا از عنصرِ سطرها، خودِ شکل‌ها هم عنصر دارند؛ معتبرترین رأی از عبدالفتاح طوخی است:</p>
+    ${table(['گروه شکل', 'عنصر'], [['خارجی', '🔥 آتش'], ['داخلی', '💧 آب'], ['منقلب', '💨 باد'], ['ثابت', '🌱 خاک']])}
+    <h2>چهار سلطان</h2>
+    <p>برای گرفتنِ نسبتِ هر شکل، آن را در شکلِ سلطان «طرح» (ضرب) می‌کنیم:</p>
+    ${table(['نسبت', 'عنصر', 'سلطان', 'کاربرد'], [
+        ['نظر', '🔥 آتش', `${ST('لحیان')}`, 'دیدن و آشکار شدن: کشف غیب، گمشده، دزدی، علم و راز'],
+        ['نطق', '💨 باد', `${ST('حمره')}`, 'اظهارِ ضمیر و باطن: خبر، گفتگو، آشکار شدن نیت'],
+        ['اتصال', '💧 آب', `${ST('بیاض')}`, 'رسیدن و پیوند: وصال، به‌هم‌رسیدن کارها'],
+        ['انفصال', '🌱 خاک', `${ST('انکیس')}`, 'جدایی و گسست: رهایی یا فراق']
+    ])}
+    <p>مثلاً «نظرِ» یک شکل = آن شکل طرح در ${ST('لحیان')}؛ «نطقش» = طرح در ${ST('حمره')}؛ و همین‌طور برای اتصال و انفصال. صفحه همین نسبت‌ها را خودکار در نتیجه نشان می‌دهد.</p>
+    ${callout('tip', 'کدام معتبرتر است؟', '<b>نظر</b> از همه قوی‌تر است و صدق و کذب ندارد (نور، حقیقت را بی‌خطا نشان می‌دهد؛ تنها گاهی درکِ ما خطا می‌کند). <b>نطق</b> ضعیف‌تر است و می‌تواند راست یا دروغ باشد. پس در حضورِ نظر سراغِ نطق نمی‌رویم، و اگر رفتیم نطق را در جهتِ نظر معنی می‌کنیم. <b>اتصال</b> و <b>انفصال</b> را هم در کنارِ شواهد به کار می‌بریم، نه کنارِ نظر و نطق.')}
+    ${callout('', 'هر انفصالی بد نیست', 'انفصال سعد و نحس دارد؛ گاهی جدایی مبارک است: رهایی از غم و اندوه، رفعِ بیماری، خلاصی از فقر و بدهی، یا باز شدنِ گره‌ها.')}
+    <h2>نمونه</h2>
+    ${callout('tip', 'آیا آموزش زبان برایم درآمد دارد؟', 'در خانه‌ی ۲ (خانه‌ی علم و مال) شکلِ «قبض خارج» بود. قبض خارج را طرح در «لحیان» کردیم و «بیاض» به دست آمد؛ پس بیاض نظرِ قبض خارج است. این بیاض در خانه‌ی ۸ (مالِ غایب و آینده) نشسته بود. آینده پنهان و تاریک بود، اما نورِ نظر (بیاض) تابید و نشان داد این مسیر آینده‌ی مالیِ روشن و پربرکتی دارد.')}` },
+
+{ id: 'buyut', group: 'پیشرفته', ico: '🏛️', title: 'بیوت سلطان‌ها، تطبیق و شواهد', blurb: 'جایگاه بیتیِ نظر/نطق/اتصال/انفصال، چرخش خانه‌ها میان ارکان و شاهد اهلها/زائد', kw: 'بیوت بیت نظر نطق اتصال انفصال میزان امهات بنات تطبیق ارکان رکن شاهد اهلها زائد قاضی چرخش',
+  body: () => `
+    <p class="lead">جدا از نظر/نطق/اتصال/انفصالِ شکلی، خودِ شانزده خانه هم جایگاهِ بیتیِ این چهار را دارند.</p>
+    <h2>۱. بیوت در امهات و بنات</h2>
+    ${table(['جایگاه', 'امهات (۱–۴)', 'بنات (۵–۸)'], [['نظر', 'خانه‌ی ۱', 'خانه‌ی ۵'], ['نطق', 'خانه‌ی ۲', 'خانه‌ی ۶'], ['اتصال', 'خانه‌ی ۳', 'خانه‌ی ۷'], ['انفصال', 'خانه‌ی ۴', 'خانه‌ی ۸']])}
+    <h2>۲. میزان‌ها (خانه‌های ۹ تا ۱۵)</h2>
+    ${table(['خانه', 'میزانِ'], [
+        ['۹', 'نظر و نطقِ امهات'],
+        ['۱۰', 'اتصال و انفصالِ امهات'],
+        ['۱۱', 'نظر و نطقِ بنات'],
+        ['۱۲', 'اتصال و انفصالِ بنات'],
+        ['۱۳', 'نظر، نطق، اتصال و انفصالِ امهات'],
+        ['۱۴', 'نظر، نطق، اتصال و انفصالِ بنات'],
+        ['۱۵', 'میزانِ جامعِ کلِ زایچه (قاضی‌الرمل)']
+    ])}
+    <h2>۳. تطبیق: چرخشِ معنای خانه‌ها میان ارکان</h2>
+    <p>معنای چهار خانه‌ی رکن اول، به همان ترتیب روی رکن‌های بعد می‌چرخد: نظیرِ هر خانه برای رکن دوم چهار خانه جلوتر، و برای رکن سوم هشت خانه جلوتر است.</p>
+    ${table(['معنا', 'رکن اول', 'رکن دوم', 'رکن سوم'], [['مال و معیشت', 'خانه‌ی ۲', 'خانه‌ی ۶', 'خانه‌ی ۱۰'], ['خویشان و سفر', 'خانه‌ی ۳', 'خانه‌ی ۷', 'خانه‌ی ۱۱'], ['عاقبت کار', 'خانه‌ی ۴', 'خانه‌ی ۸', 'خانه‌ی ۱۲']])}
+    <h2>۴. شواهد: اهلها و زائد</h2>
+    <p><b>شواهد زائد (غیر اهلها)</b> بر پایه‌ی تعداد ارکانِ سؤال تعیین می‌شوند:</p>
+    ${table(['رمل', 'شواهد زائد'], [['یک‌رکنی', 'خانه‌های ۱۳ و ۱۴'], ['دو‌رکنی', '۱۳ (رکن اول)، ۱۴ (رکن دوم)'], ['سه‌رکنی', '۱۳، ۱۴ و ۱۵'], ['چهار‌رکنی', '۱۳، ۱۴، ۱۵ و ۱۶']])}
+    <p><b>شاهد اهلها:</b> جدا از شواهد زائد، هر خانه شاهدِ خودش را دارد که سومین خانه نسبت به آن است (مثلاً شاهدِ اهلهای خانه‌ی ۶ در یک‌رکنی خانه‌های ۴ و ۸، و در دو‌رکنی خانه‌ی ۴).</p>
+    ${callout('tip', 'شواهد چه می‌کنند؟', 'شواهد تأیید یا رد می‌کنند. اگر شاهدی با خانه‌ی اصلی نظر/نطق/اتصال/انفصال یا هم‌طبعی (داخلی، خارجی، ثابت) داشته باشد یاری‌اش می‌کند؛ اگر هیچ نسبتی نداشت، از کارِ آن خانه بیگانه است و پشتش را خالی می‌کند.')}` },
 
 { id: 'time', group: 'پیشرفته', ico: '⏳', title: 'زمان برآمدن کار', blurb: 'روز، هفته، ماه یا سال', kw: 'زمان کی روز هفته ماه سال تاریخ یومی اسبوعی سنوی عدد صغیر وسیط آحاد عشرات', topic: 'when',
   body: () => `

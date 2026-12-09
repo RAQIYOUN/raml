@@ -238,7 +238,15 @@
                 '.lang-menu button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;padding:9px 10px;border:0;background:none;color:var(--ink,#222);font:inherit;font-size:14px;cursor:pointer;border-radius:8px;text-align:start}' +
                 '.lang-menu button:hover{background:var(--surface-2,#f1efe9)}' +
                 '.lang-menu .lang-tag{font-size:10px;font-weight:700;color:var(--muted,#888);border:1px solid var(--line-2,#e3e0d8);border-radius:6px;padding:1px 5px}' +
-                '.lang-menu button[aria-current="true"]{background:var(--gold-soft,#f6edd6);font-weight:800}';
+                '.lang-menu button[aria-current="true"]{background:var(--gold-soft,#f6edd6);font-weight:800}' +
+                /* روی موبایل: شیتِ پایین‌صفحه تا همیشه در دسترس باشد و کنار لبه نیفتد */
+                '@media (max-width:760px){' +
+                '.lang-menu{position:fixed;inset-inline-end:auto;left:12px;right:12px;top:auto;bottom:calc(var(--tabbar-h,64px) + 12px);min-width:0;max-height:60vh;border-radius:18px;padding:8px;box-shadow:0 -8px 32px rgba(0,0,0,.3);animation:langUp .18s ease}' +
+                '.lang-menu::before{content:"";display:block;width:42px;height:4px;border-radius:999px;background:var(--line-2,#ddd);margin:3px auto 9px}' +
+                '.lang-menu button{padding:14px 14px;font-size:16px}' +
+                '.lang-menu .lang-tag{font-size:11px;padding:2px 7px}' +
+                '}' +
+                '@keyframes langUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}';
             document.head.appendChild(st);
         }
     }
