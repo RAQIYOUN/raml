@@ -9,11 +9,10 @@
         fa: { label: 'فارسی', dir: 'rtl' },
         ar: { label: 'العربية', dir: 'rtl' },
         en: { label: 'English', dir: 'ltr' },
-        tr: { label: 'Türkçe', dir: 'ltr' },
         az: { label: 'Azərbaycan', dir: 'ltr' },
         ur: { label: 'اردو', dir: 'rtl' }
     };
-    var ORDER = ['fa', 'ar', 'en', 'tr', 'az', 'ur'];
+    var ORDER = ['fa', 'ar', 'en', 'az', 'ur'];
     var ATTRS = ['aria-label', 'placeholder', 'title'];
     var DICT = {};                 // lang -> { متن فارسی: ترجمه }
     var loaded = { fa: true };
@@ -41,7 +40,7 @@
 
     // ---- ترجمه‌ی جمله‌های حکم (قالب با جای‌خالیِ شکل «§S» و عدد §N) ----
     var VTPL = {};
-    var TARGETDIG = { ar: '٠١٢٣٤٥٦٧٨٩', ur: '۰۱۲۳۴۵۶۷۸۹', en: '0123456789', tr: '0123456789', az: '0123456789' };
+    var TARGETDIG = { ar: '٠١٢٣٤٥٦٧٨٩', ur: '۰۱۲۳۴۵۶۷۸۹', en: '0123456789', az: '0123456789' };
     function digitsFor(L, s) { var tt = TARGETDIG[L]; if (!tt) return s; return s.replace(/[۰-۹]/g, function (d) { return tt[d.charCodeAt(0) - 0x6F0]; }); }
     // نرمال‌سازیِ حروفِ فارسی‌نویس به شکلِ مقصد در خروجیِ نهایی (مثلاً حروفِ ابجدِ نام: ک⟶ك، ی⟶ي)
     var LETTERFIX = { ar: { 'ک': 'ك', 'ی': 'ي' } };
