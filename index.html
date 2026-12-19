@@ -57,8 +57,12 @@
     --info:#2c6fb0;  --info-soft:#e7f0fa;
     --zamir:#2980b9; --hokm:#e67e22;
     --fire:#e03131; --air:#d98c00; --water:#1c7ed6; --earth:#8d5a2b;
-    --shadow-1:0 1px 2px rgba(20,33,61,.06), 0 2px 8px rgba(20,33,61,.06);
-    --shadow-2:0 8px 30px rgba(20,33,61,.12);
+    /* پالت چندرنگِ دسته‌ها (فلت) */
+    --c-general:#3a4a9e; --c-marriage:#c2487a; --c-child:#c98a1e; --c-family:#1f8a8a;
+    --c-job:#2f73c4; --c-trade:#2e8b57; --c-home:#0f91a6; --c-find:#7a52c7;
+    --c-health:#2e9e6b; --c-fight:#cc5a33; --c-luck:#b8914a; --c-daniel:#9a6b3f; --c-shajare:#4e9a3e;
+    --shadow-1:0 1px 0 rgba(20,33,61,.04);
+    --shadow-2:0 6px 24px rgba(20,33,61,.10);
     --r:16px; --r-sm:10px;
     --col-gap:6px; --row-gap:10px;
     --tabbar-h:0px;
@@ -71,7 +75,9 @@
         --brand:#e9c46a; --brand-2:#f2d58d; --gold:#e3b75a; --gold-2:#f0cf86; --gold-soft:#2b2618;
         --good:#4cc27c; --good-soft:#15291f; --bad:#ff7b6e; --bad-soft:#331a1a;
         --mid:#f0b54a; --mid-soft:#2f2513; --info:#6fb1f0; --info-soft:#152438;
-        --shadow-1:0 1px 2px rgba(0,0,0,.4); --shadow-2:0 10px 30px rgba(0,0,0,.5);
+        --c-general:#8ea2ff; --c-marriage:#f58bb4; --c-child:#edc05f; --c-family:#4fc6c6; --c-job:#74aef0; --c-trade:#5fc994; --c-home:#49c6da; --c-find:#b79bf0; --c-health:#5fd0a0; --c-fight:#f08f6e; --c-luck:#e2bd63; --c-daniel:#d2a877; --c-shajare:#7fc96a;
+
+        --shadow-1:0 1px 0 rgba(0,0,0,.35); --shadow-2:0 8px 28px rgba(0,0,0,.5);
         color-scheme:dark;
     }
 }
@@ -81,7 +87,9 @@
     --brand:#e9c46a; --brand-2:#f2d58d; --gold:#e3b75a; --gold-2:#f0cf86; --gold-soft:#2b2618;
     --good:#4cc27c; --good-soft:#15291f; --bad:#ff7b6e; --bad-soft:#331a1a;
     --mid:#f0b54a; --mid-soft:#2f2513; --info:#6fb1f0; --info-soft:#152438;
-    --shadow-1:0 1px 2px rgba(0,0,0,.4); --shadow-2:0 10px 30px rgba(0,0,0,.5);
+    --c-general:#8ea2ff; --c-marriage:#f58bb4; --c-child:#edc05f; --c-family:#4fc6c6; --c-job:#74aef0; --c-trade:#5fc994; --c-home:#49c6da; --c-find:#b79bf0; --c-health:#5fd0a0; --c-fight:#f08f6e; --c-luck:#e2bd63; --c-daniel:#d2a877; --c-shajare:#7fc96a;
+
+    --shadow-1:0 1px 0 rgba(0,0,0,.35); --shadow-2:0 8px 28px rgba(0,0,0,.5);
     color-scheme:dark;
 }
 
@@ -184,9 +192,10 @@ textarea:focus, input:focus, select:focus{ outline:2px solid var(--gold); outlin
 }
 .btn:hover{ border-color:var(--gold); }
 .btn:active{ transform:scale(.98); }
-.btn-primary{ background:var(--brand); border-color:var(--brand); color:var(--bg); box-shadow:0 6px 18px rgba(20,33,61,.18); }
+.btn-primary{ background:var(--brand); border-color:var(--brand); color:var(--bg); }
 .btn-primary:hover{ background:var(--brand-2); border-color:var(--brand-2); }
-.btn-gold{ background:linear-gradient(135deg,#c99a3c,#a87821); border-color:#a87821; color:#fff; box-shadow:0 6px 18px rgba(168,120,33,.28); }
+.btn-gold{ background:var(--gold); border-color:var(--gold); color:#fff; }
+.btn-gold:hover{ filter:brightness(1.06); }
 .btn-ghost{ background:transparent; }
 .btn-sm{ padding:7px 12px; font-size:12.5px; border-radius:10px; }
 .btn-lg{ padding:14px 22px; font-size:16px; border-radius:14px; }
@@ -195,19 +204,14 @@ textarea:focus, input:focus, select:focus{ outline:2px solid var(--gold); outlin
 /* ---------- بسم‌الله ---------- */
 .bismillah-box{
     position:relative; text-align:center; overflow:hidden;
-    background:radial-gradient(120% 140% at 50% 0%, #1d3a6b 0%, #14213d 55%, #0d162b 100%);
-    border:1px solid #d9b45f55; border-radius:var(--r); padding:22px 20px 20px; margin-bottom:18px;
-    box-shadow:var(--shadow-2);
+    background:var(--gold-soft);
+    border:1px solid color-mix(in srgb, var(--gold) 28%, var(--line)); border-radius:var(--r);
+    padding:18px 20px 16px; margin-bottom:16px; box-shadow:none;
 }
-.bismillah-box::before{
-    content:''; position:absolute; inset:0; opacity:.13; pointer-events:none;
-    background-image:radial-gradient(#d9b45f 1.2px, transparent 1.3px);
-    background-size:18px 18px;
-}
-.bism-line{ position:relative; font-family:'Amiri',serif; font-size:24px; color:#f0d48f; margin:0 0 6px; font-weight:700; }
-.ayah-line{ position:relative; font-family:'Amiri',serif; font-size:16px; line-height:2.1; color:#e9e4d6; margin:0 auto; max-width:760px; }
-.ayah-line::before{ content:'﴿ '; color:#d9b45f; }
-.ayah-line::after{ content:' ﴾'; color:#d9b45f; }
+.bism-line{ position:relative; font-family:'Amiri',serif; font-size:23px; color:var(--gold); margin:0 0 5px; font-weight:700; }
+.ayah-line{ position:relative; font-family:'Amiri',serif; font-size:15px; line-height:2; color:var(--ink-2); margin:0 auto; max-width:760px; }
+.ayah-line::before{ content:'﴿ '; color:var(--gold); }
+.ayah-line::after{ content:' ﴾'; color:var(--gold); }
 
 /* ---------- انتخاب نیت ---------- */
 .topic-grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(168px, 1fr)); gap:10px; }
@@ -215,25 +219,78 @@ textarea:focus, input:focus, select:focus{ outline:2px solid var(--gold); outlin
 .topic-cat{ margin:0 0 12px; padding:12px 13px 13px; background:var(--bg-2); border:1px solid var(--line-2); border-radius:16px; }
 .topic-cat:last-child{ margin-bottom:0; }
 .topic-cat-h{ display:flex; align-items:center; gap:7px; margin:0 2px 11px; font-weight:800; font-size:12.5px; letter-spacing:.2px; color:var(--ink-2); }
-.topic-cat-h .tch-ico{ font-size:15px; flex:none; }
-.topic-cat-h::after{ content:''; flex:1; height:1px; background:linear-gradient(90deg, var(--line), transparent); margin-right:4px; }
+.topic-cat-h .tch-ico{ font-size:15px; flex:none; color:var(--cat, var(--brand)); }
+.topic-cat-h{ color:var(--cat, var(--ink-2)); }
+.topic-cat-h::after{ content:''; flex:1; height:1px; background:linear-gradient(90deg, color-mix(in srgb, var(--cat, var(--line)) 40%, var(--line)), transparent); margin-right:4px; }
 .topic-cat-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:10px; }
 .topic-cat .topic-card{ background:var(--surface); }
 .topic-card{
     position:relative; text-align:right; cursor:pointer;
-    background:var(--surface-2); border:1.5px solid var(--line); border-radius:14px;
+    background:var(--surface-2); border:1px solid var(--line); border-radius:14px;
     padding:12px 12px 11px; display:flex; gap:10px; align-items:center;
-    transition:border-color .15s, background .15s, transform .12s, box-shadow .15s; color:var(--ink);
+    transition:border-color .15s, background .15s; color:var(--ink);
 }
-.topic-card:hover{ border-color:var(--gold-2); transform:translateY(-1px); }
-.topic-card .tc-ico{ font-size:22px; line-height:1.2; flex:none; }
+.topic-card:hover{ border-color:var(--cat, var(--gold-2)); }
+.topic-card .tc-ico{
+    font-size:19px; line-height:1; flex:none; width:38px; height:38px; border-radius:11px;
+    display:grid; place-items:center;
+    background:color-mix(in srgb, var(--cat, var(--brand)) 14%, var(--surface));
+    color:var(--cat, var(--brand));
+}
 .topic-card .tc-t{ display:block; font-weight:800; font-size:14px; line-height:1.5; }
 .topic-card .tc-d{ display:block; font-size:11.5px; color:var(--muted); line-height:1.6; margin-top:1px; }
-.topic-card[aria-pressed="true"]{ border-color:var(--gold); background:var(--gold-soft); box-shadow:0 0 0 3px color-mix(in srgb, var(--gold) 22%, transparent); }
+.topic-card[aria-pressed="true"]{ border-color:var(--cat, var(--gold)); background:color-mix(in srgb, var(--cat, var(--gold)) 10%, var(--surface)); box-shadow:inset 0 0 0 1px var(--cat, var(--gold)); }
 .topic-card[aria-pressed="true"]::after{
     content:'✓'; position:absolute; top:8px; left:10px; width:20px; height:20px; border-radius:50%;
-    background:var(--gold); color:#fff; font-size:12px; font-weight:900; display:grid; place-items:center; line-height:1;
+    background:var(--cat, var(--gold)); color:#fff; font-size:12px; font-weight:900; display:grid; place-items:center; line-height:1;
 }
+/* چیپ‌های پرکاربرد */
+.pchips{ display:flex; gap:8px; overflow-x:auto; padding:2px 1px 4px; margin:13px -2px 0; scrollbar-width:none; }
+.pchips::-webkit-scrollbar{ display:none; }
+.pchip{ flex:none; display:inline-flex; align-items:center; gap:6px; padding:8px 13px; border-radius:999px;
+    border:1px solid var(--line); background:var(--surface); color:var(--ink-2); font-size:13px; font-weight:700;
+    font-family:inherit; cursor:pointer; white-space:nowrap; transition:.15s; }
+.pchip .pe{ font-size:15px; line-height:1; }
+.pchip:active{ transform:scale(.95); }
+.pchip[aria-pressed="true"]{ background:color-mix(in srgb,var(--cat,var(--brand)) 12%,var(--surface));
+    border-color:var(--cat,var(--brand)); color:var(--cat,var(--brand)); }
+
+.all-topics-btn{ width:100%; margin-top:11px; display:flex; align-items:center; justify-content:center; gap:8px;
+    padding:12px; border-radius:13px; border:1px dashed var(--line); background:var(--surface-2);
+    color:var(--brand); font-family:inherit; font-weight:800; font-size:13.5px; cursor:pointer; transition:.15s; }
+.all-topics-btn:active{ transform:scale(.99); }
+.all-topics-btn .atb-count{ font-size:11px; font-weight:700; color:var(--muted); background:var(--surface);
+    border:1px solid var(--line); border-radius:999px; padding:1px 9px; }
+
+.sel-topic{ margin-top:11px; display:flex; align-items:center; gap:8px; font-size:12.5px; color:var(--ink-2);
+    background:color-mix(in srgb,var(--cat,var(--gold)) 10%,var(--surface)); border:1px solid var(--line);
+    border-radius:12px; padding:9px 12px; }
+.sel-topic[hidden]{ display:none; }
+.sel-topic b{ color:var(--ink); }
+.sel-topic .st-clear{ margin-inline-start:auto; font-size:11.5px; font-weight:700; color:var(--muted);
+    background:none; border:none; cursor:pointer; font-family:inherit; text-decoration:underline; }
+
+/* کشوی موضوعات */
+.sheet-scrim{ position:fixed; inset:0; z-index:1000; background:rgba(15,20,35,.5); backdrop-filter:blur(3px);
+    opacity:0; pointer-events:none; transition:opacity .25s; }
+.sheet-scrim.show{ opacity:1; pointer-events:auto; }
+.topic-sheet{ position:fixed; left:0; right:0; bottom:0; z-index:1001; max-width:600px; margin:0 auto;
+    background:var(--surface); border-radius:24px 24px 0 0; box-shadow:var(--shadow-2);
+    transform:translateY(103%); transition:transform .32s cubic-bezier(.33,1,.68,1);
+    max-height:88vh; display:flex; flex-direction:column; }
+.topic-sheet.show{ transform:translateY(0); }
+.sheet-grip{ width:40px; height:4px; border-radius:99px; background:var(--line); margin:10px auto 2px; flex:none; }
+.sheet-head{ display:flex; align-items:center; gap:10px; padding:6px 18px 12px; border-bottom:1px solid var(--line-2); flex:none; }
+.sheet-head h3{ margin:0; font-size:16px; font-weight:800; flex:1; }
+.sheet-x{ width:34px; height:34px; border-radius:11px; border:1px solid var(--line); background:var(--surface-2);
+    color:var(--ink-2); font-size:16px; cursor:pointer; font-family:inherit; }
+.sheet-search{ position:relative; padding:12px 18px 6px; flex:none; }
+.sheet-search .ss-ico{ position:absolute; top:50%; transform:translateY(-50%); right:30px; font-size:15px; opacity:.6; pointer-events:none; }
+.sheet-search input{ padding-right:42px; }
+.sheet-scroll{ overflow-y:auto; padding:8px 18px calc(24px + env(safe-area-inset-bottom)); -webkit-overflow-scrolling:touch; }
+.sheet-scroll .topic-cat:first-child{ margin-top:4px; }
+body.sheet-open{ overflow:hidden; }
+
 .sub-opts{ margin-top:14px; padding:13px 15px 14px; border-radius:14px; background:var(--gold-soft); border:1.5px solid var(--gold-2); display:none; }
 .sub-opts.show{ display:block; animation:fadeUp .25s ease both; }
 .sub-opts.flash{ animation:fadeUp .25s ease both, soPulse 1.3s ease 1; }
@@ -871,14 +928,34 @@ img, svg{ -webkit-user-drag:none; user-drag:none; pointer-events:none; }
     <div class="panel" id="stepNiyat">
         <div class="panel-head">
             <span class="step-num">۱</span>
-            <div><h2>نیت شما درباره‌ی چیست؟</h2><p>موضوع را انتخاب کنید تا فقط تفسیر همان موضوع را ببینید.</p></div>
+            <div><h2>نیت شما چیست؟</h2><p>بنویسید یا یک موضوع انتخاب کنید. تا موضوعی نگزینید، تفسیرِ کلیِ حصول و لاحصول نشان داده می‌شود.</p></div>
         </div>
-        <div class="topic-grid" id="topicGrid" role="group" aria-label="موضوع نیت"></div>
-        <div class="sub-opts" id="subOpts"></div>
         <div class="niyat-row">
-            <label class="label" for="niyatInput">متن نیت (اختیاری):</label>
             <textarea id="niyatInput" placeholder="نیت را به زبان خودتان بنویسید؛ مثلاً: در کنکور قبول می‌شوم؟ / این وام را بگیرم؟ / ویزایم می‌آید؟"></textarea>
             <div class="topic-hint" id="topicHint"></div>
+        </div>
+        <div class="pchips" id="popularChips" role="group" aria-label="موضوع‌های پرکاربرد"></div>
+        <button type="button" class="all-topics-btn" id="openTopicsBtn" aria-haspopup="dialog">
+            <span class="atb-ico">▾</span> همه‌ی موضوعات <span class="atb-count">۹۸ نیت</span>
+        </button>
+        <div class="sel-topic" id="selTopicNote" hidden></div>
+        <div class="sub-opts" id="subOpts" hidden></div>
+    </div>
+
+    <!-- کشوی همه‌ی موضوعات -->
+    <div class="sheet-scrim" id="topicScrim" hidden></div>
+    <div class="topic-sheet" id="topicSheet" role="dialog" aria-modal="true" aria-label="همه‌ی موضوعات" aria-hidden="true">
+        <div class="sheet-grip" id="sheetGrip"></div>
+        <div class="sheet-head">
+            <h3>همه‌ی موضوعات</h3>
+            <button type="button" class="sheet-x" id="closeTopicsBtn" aria-label="بستن">✕</button>
+        </div>
+        <div class="sheet-search">
+            <span class="ss-ico" aria-hidden="true">🔎</span>
+            <input type="search" id="topicSearch" placeholder="جستجوی نیت… مثلاً: دزد، تأخیر، ضمیر، مزاج">
+        </div>
+        <div class="sheet-scroll">
+            <div class="topic-grid" id="topicGrid" role="group" aria-label="موضوع نیت"></div>
         </div>
     </div>
 
@@ -1103,7 +1180,7 @@ img, svg{ -webkit-user-drag:none; user-drag:none; pointer-events:none; }
 
 <footer>
     <p style="margin:0;">&copy; ۲۰۲۵ نیت‌رمل — بر پایه‌ی دایره‌ی ابدح، تدوین: <strong>محمود خاوری</strong> (گروه آموزشی راقیون) · <a href="https://raqiyoun.github.io/ABDAH/" target="_blank" rel="noopener">دایره‌ی ابدح و منسوبات آن</a></p>
-    <p style="margin:4px 0 0;font-size:11px;opacity:.7;">نسخه <span class="app-ver">v19.2</span></p>
+    <p style="margin:4px 0 0;font-size:11px;opacity:.7;">نسخه <span class="app-ver">v19.5</span></p>
 </footer>
 
 <script src="abdah-ext.js"></script>
@@ -1973,7 +2050,7 @@ const niyatInput = $('niyatInput');
 
 let currentCast = null;   // { housesRows: [...16], batinRows: [...16], niyat, valid, id }
 /* نیت انتخاب‌شده: موضوع + زیرگزینه (مثلاً بیماری / زیر ۷ سال) */
-const state = { topic: 'general', sub: {}, showInvalid: false, openHouseIdx: null, openHouseBatin: false };
+const state = { topic: null, sub: {}, showInvalid: false, openHouseIdx: null, openHouseBatin: false };
 
 /* برچسب کوتاه موضوع هر خانه (از روی منسوبات دایره‌ی ابدح) — روی بلوک‌های رمل نوشته می‌شود */
 const houseShortLabel = ['سائل', 'مال', 'خویشان', 'پدر و ملک', 'فرزند', 'بیماری', 'ازدواج', 'خطر و ارث',
@@ -3837,6 +3914,35 @@ function extQuestion(key, ico, title){
 }
 function withExt(res, key, ico, title){ const items = extItems(key); if(items) res.sections.push(section(ico, title, items)); return res; }
 
+/* پاسخ یک پرسشِ ext با شماره‌ی عددی (برای موضوع‌های رساله‌ی دانیال و شجره و ثمره) */
+function extItemsByIndex(i){
+    const E = window.ABDAH_EXT; if(!E || !currentCast) return null;
+    try { return E.run(currentCast.housesRows, i).map(x => it(x.t, x.houses || [], x.tone || 'info')); } catch(e){ console.error(e); return null; }
+}
+/* گزینه‌های زیرموضوع از بخش‌های یک گروهِ ext (dn / sj) */
+function extGroupSubs(id){
+    const E = window.ABDAH_EXT, T = E && E.topics.find(x => x.id === id);
+    return (T && T.s.length) ? T.s.map((s, i) => [String(i), s[0]]) : [['0', '—']];
+}
+/* نمایش یک بخش از گروهِ ext (رساله‌ی دانیال / شجره و ثمره) در قالب نتیجه‌ی موضوع */
+function interpExtGroup(id, secKey){
+    const E = window.ABDAH_EXT, res = { verdicts: [], sections: [], book: [] };
+    if(!E || !currentCast){ res.verdicts.push(it('این بخش در دسترس نیست.', [], 'mid')); return res; }
+    const T = E.topics.find(x => x.id === id);
+    if(!T){ res.verdicts.push(it('این بخش یافت نشد.', [], 'mid')); return res; }
+    const si = (secKey != null && secKey !== '' && T.s[Number(secKey)]) ? Number(secKey) : 0;
+    const sec = T.s[si];
+    res.verdicts.push(it(`${T.ico} ${T.t} — ${sec[0]} (از همین رمل)`, [], 'info'));
+    sec[1].forEach(qi => {
+        const items = extItemsByIndex(qi) || [it('پاسخ این پرسش در دسترس نیست.', [], 'mid')];
+        const q = E.q(qi);
+        const secItems = items.slice();
+        if(q && q.rule) secItems.push(it('قاعده: ' + q.rule, [], 'info'));
+        res.sections.push(section('📜', q ? q.q : ('پرسش ' + qi), secItems));
+    });
+    return res;
+}
+
 /* ======================== زمان، مقدار، عدد و جهت (نیت جمع) ======================== */
 function interpAmount(kind){
     if(kind === 'when') return interpWhen(15);
@@ -5184,10 +5290,23 @@ const TOPICS = [
       kw: ['خانه', 'ملک', 'زمین', 'دشمن', 'زندان', 'ارث', 'برادر', 'خواهر', 'دوست', 'عمو', 'عمه', 'دایی', 'خاله', 'پدربزرگ', 'مادربزرگ', 'عروس', 'داماد', 'نوه', 'برادرزاده', 'خواهرزاده', 'جابجایی', 'جابه‌جایی', 'اسباب‌کشی'],
       subs: { label: 'موضوع:', opts: [['h5', 'معشوق، نامه و هدیه'], ['h4', 'پدر، خانه و ملک'], ['h3', 'برادر، خواهر و خویشان'], ['h8', 'خطر، ارث و مال غایب'], ['h9', 'علم، تحصیل و سفر دور'], ['h11', 'امید، دوستان و بخت'], ['h12', 'دشمن، زندان و گرفتاری'], ...Object.entries(kinHouses).map(([k, v]) => [k, v[1]])] },
       pick: [['amu', ['عمو', 'عمه']], ['dayi', ['دایی', 'خاله']], ['grand', ['پدربزرگ']], ['csp', ['عروس', 'داماد']], ['nephew', ['برادرزاده', 'خواهرزاده']], ['grandc', ['نوه']], ['mhome', ['جابجایی', 'جابه‌جایی', 'اسباب‌کشی']], ['h4', ['خانه', 'ملک', 'زمین']], ['h12', ['دشمن', 'زندان']], ['h8', ['ارث']], ['h3', ['برادر', 'خواهر']], ['h11', ['دوست']]],
-      run: s => kinHouses[s] ? interpKin(s) : interpHouseOnly(Number((s || 'h5').slice(1))) }
+      run: s => kinHouses[s] ? interpKin(s) : interpHouseOnly(Number((s || 'h5').slice(1))) },
+    { id: 'dn', ico: '📜', title: 'رساله‌ی دانیال', desc: 'اخراج ضمیر، خانه‌به‌خانه، دزد، لطایف و انقلاب‌ها — از همین رمل', lesson: 'dn',
+      kw: ['دانیال', 'رساله', 'ضمیر', 'لطایف', 'خبیه', 'انقلاب', 'مفردات'],
+      subs: { label: 'بخش:', opts: extGroupSubs('dn') },
+      run: s => interpExtGroup('dn', s) },
+    { id: 'sj', ico: '🌳', title: 'شجره و ثمره', desc: 'سیر نقطه، حاکم خانه‌ها، به مراد رسیدن، طبع و مزاج — از همین رمل', lesson: 'sj',
+      kw: ['شجره', 'ثمره', 'سیر نقطه', 'حاکم', 'مزاج', 'مراد'],
+      subs: { label: 'بخش:', opts: extGroupSubs('sj') },
+      run: s => interpExtGroup('sj', s) }
 ];
 const TOPIC_ALIAS = { car: 'trade', travel: 'missing', when: 'amount', self: 'rival' };
-const topicById = id => TOPICS.find(t => t.id === (TOPIC_ALIAS[id] || id)) || TOPICS[0];
+/* موضوعِ پیش‌فرض وقتی کاربر هیچ موضوعی نگزیده: فقط حصول و لاحصولِ کلی */
+const DEFAULT_TOPIC = { id: null, ico: '🎯', title: 'حصول و لاحصول (کلی)', lesson: 'general',
+    desc: 'تا موضوعی انتخاب نکرده‌اید، تفسیرِ کلیِ حصول و لاحصول نمایش داده می‌شود.',
+    run: () => interpGeneral('yes') };
+const topicById = id => (id == null || id === '') ? DEFAULT_TOPIC
+    : (TOPICS.find(t => t.id === (TOPIC_ALIAS[id] || id)) || DEFAULT_TOPIC);
 
 /* تشخیص موضوع از روی متن نیت (بیشترین کلمه‌ی کلیدیِ هم‌خوان) */
 function detectTopic(text){
@@ -5331,12 +5450,14 @@ const INTENT_CHAPTERS = [
     { label: 'ازدواج و عشق', ico: '💍', items: [
         ['marriage','will','ازدواج می‌شود یا نه؟','💍'],
         ['marriage','delay','علت تأخیر ازدواج','⏳'],
+        ['marriage','trouble','علت اختلاف و مشکلات زن و شوهر','💔'],
         ['marriage','main','سازگاری، آینده و عاقبت','💞'],
         ['marriage','age','جوان/پیر، دارا/ندار','👰'],
         ['marriage','two','دو همسر: کدام بیشتر؟','💑'],
         ['amount','7','کِی ازدواج می‌کنم؟','📅'],
         ['rival','love','کدام بیشتر دوستم دارد؟','❤️'],
         ['mind','mind','در فکرش چیست؟','💭'],
+        ['mind','both','در فکرِ هر دو طرف','🧠'],
         ['mind','promise','وعده‌اش راست است؟','🤝']
     ]},
     { label: 'فرزند و بارداری', ico: '👶', items: [
@@ -5411,6 +5532,14 @@ const INTENT_CHAPTERS = [
         ['other',null,'سایر موضوعات (پیشرفته)','📚']
     ]}
 ];
+/* فصل‌های «رساله‌ی دانیال» و «شجره و ثمره» — از همین رملِ اصلی حساب می‌شوند؛ هر بخش یک کارت */
+(function(){
+    const E = window.ABDAH_EXT; if(!E || !E.topics) return;
+    [['dn', '📜', 'رساله‌ی دانیال'], ['sj', '🌳', 'شجره و ثمره']].forEach(([id, ico, label]) => {
+        const T = E.topics.find(x => x.id === id); if(!T || !T.s.length) return;
+        INTENT_CHAPTERS.push({ label, ico, items: T.s.map((s, i) => [id, String(i), s[0], ico]) });
+    });
+})();
 function intentPressed(topic, sub){
     if(state.topic !== topic) return false;
     const t = topicById(topic);
@@ -5424,12 +5553,18 @@ function intentCardHTML([topic, sub, title, ico]){
             <span><span class="tc-t">${title}</span></span>
         </button>`;
 }
-function renderTopicGrid(){
+const CHAPTER_COLORS = ['--c-general','--c-marriage','--c-child','--c-family','--c-job','--c-trade','--c-home','--c-find','--c-health','--c-fight','--c-luck','--c-daniel','--c-shajare'];
+function renderTopicGrid(filter){
     topicGridEl.classList.add('grouped');
-    topicGridEl.innerHTML = INTENT_CHAPTERS.map(ch =>
-        `<div class="topic-cat"><div class="topic-cat-h"><span class="tch-ico" aria-hidden="true">${ch.ico}</span>${ch.label}</div>`
-        + `<div class="topic-cat-grid">${ch.items.map(intentCardHTML).join('')}</div></div>`
-    ).join('');
+    const q = (filter || '').trim();
+    const html = INTENT_CHAPTERS.map((ch, ci) => {
+        const items = q ? ch.items.filter(it => (it[2] || '').includes(q) || ch.label.includes(q)) : ch.items;
+        if(!items.length) return '';
+        const col = `var(${CHAPTER_COLORS[ci % CHAPTER_COLORS.length]})`;
+        return `<div class="topic-cat" style="--cat:${col}"><div class="topic-cat-h"><span class="tch-ico" aria-hidden="true">${ch.ico}</span>${ch.label}</div>`
+            + `<div class="topic-cat-grid">${items.map(intentCardHTML).join('')}</div></div>`;
+    }).join('');
+    topicGridEl.innerHTML = html || `<p style="text-align:center;color:var(--muted);padding:26px 0">چیزی پیدا نشد.</p>`;
 }
 topicGridEl.addEventListener('click', e => {
     const b = e.target.closest('.topic-card');
@@ -5459,12 +5594,22 @@ function setTopic(id, sub){
     topicGridEl.querySelectorAll('.topic-card').forEach(b => b.setAttribute('aria-pressed', String(intentPressed(b.dataset.topic, b.dataset.sub || null))));
     renderSubOpts();
     updateTopicHint();
+    if(typeof updateSelTopic === 'function') updateSelTopic();
+    if(typeof syncPopularChips === 'function') syncPopularChips();
+    if(typeof closeTopicSheet === 'function') closeTopicSheet();
     if(currentCast){
         renderResultHeader();
         renderTafsir();
         updateShareLink();
         updateHistoryEntry();
     }
+}
+/* نیتِ انتخابی را پاک کن (بازگشت به حصول/لاحصولِ کلی) */
+function clearTopic(){
+    state.topic = null;
+    topicGridEl.querySelectorAll('.topic-card').forEach(b => b.setAttribute('aria-pressed', 'false'));
+    updateTopicHint(); updateSelTopic(); syncPopularChips();
+    if(currentCast){ renderResultHeader(); renderTafsir(); updateShareLink(); updateHistoryEntry(); }
 }
 
 function updateTopicHint(){
@@ -5480,6 +5625,63 @@ function updateTopicHint(){
 }
 let hintTimer = null;
 niyatInput.addEventListener('input', () => { clearTimeout(hintTimer); hintTimer = setTimeout(updateTopicHint, 350); });
+
+/* ---------- چیپ‌های پرکاربرد + کشوی موضوعات + جستجو ---------- */
+const POPULAR = [
+    ['marriage', 'will', 'ازدواج', '💍', '--c-marriage'],
+    ['trade', 'deal', 'مال و معامله', '💰', '--c-trade'],
+    ['illness', 'adult', 'بیماری', '🩺', '--c-health'],
+    ['theft', 'lost', 'گم‌شده', '🔦', '--c-find'],
+    ['amount', '15', 'کِی؟', '⏳', '--c-general'],
+    ['child', null, 'فرزند', '👶', '--c-child'],
+    ['job', 'status', 'کار', '💼', '--c-job'],
+    ['general', 'yes', 'بله یا نه؟', '🎯', '--c-general']
+];
+const popularChipsEl = $('popularChips'), selTopicEl = $('selTopicNote');
+const topicSheetEl = $('topicSheet'), topicScrimEl = $('topicScrim'), topicSearchEl = $('topicSearch');
+function renderPopularChips(){
+    popularChipsEl.innerHTML = POPULAR.map(([tp, sb, lbl, ico, col]) =>
+        `<button type="button" class="pchip" data-tp="${tp}" data-sb="${sb || ''}" style="--cat:var(${col})" aria-pressed="false"><span class="pe" aria-hidden="true">${ico}</span>${lbl}</button>`
+    ).join('');
+}
+function syncPopularChips(){
+    popularChipsEl.querySelectorAll('.pchip').forEach(b => {
+        const on = b.dataset.tp === state.topic && (state.sub[state.topic] || '') === (b.dataset.sb || '');
+        b.setAttribute('aria-pressed', String(on));
+    });
+}
+function updateSelTopic(){
+    if(!state.topic){ selTopicEl.hidden = true; selTopicEl.innerHTML = ''; return; }
+    const t = topicById(state.topic), sl = subLabel(t);
+    selTopicEl.hidden = false;
+    selTopicEl.innerHTML = `<span>✓ موضوع: <b>${t.ico} ${t.title}${sl ? ' — ' + sl : ''}</b></span>`
+        + `<button type="button" class="st-clear" id="stClear">حذف و بازگشت به کلی</button>`;
+    $('stClear').onclick = clearTopic;
+}
+popularChipsEl.addEventListener('click', e => {
+    const b = e.target.closest('.pchip'); if(!b) return;
+    if(b.getAttribute('aria-pressed') === 'true'){ clearTopic(); return; }
+    setTopic(b.dataset.tp, b.dataset.sb || undefined);
+});
+function openTopicSheet(){
+    renderTopicGrid(topicSearchEl.value);
+    topicScrimEl.hidden = false; topicSheetEl.setAttribute('aria-hidden', 'false');
+    requestAnimationFrame(() => { topicScrimEl.classList.add('show'); topicSheetEl.classList.add('show'); });
+    document.body.classList.add('sheet-open');
+    setTimeout(() => { try { topicSearchEl.focus(); } catch(_){} }, 320);
+}
+function closeTopicSheet(){
+    if(!topicSheetEl.classList.contains('show')) return;
+    topicScrimEl.classList.remove('show'); topicSheetEl.classList.remove('show');
+    topicSheetEl.setAttribute('aria-hidden', 'true'); document.body.classList.remove('sheet-open');
+    setTimeout(() => { topicScrimEl.hidden = true; }, 300);
+}
+$('openTopicsBtn').addEventListener('click', openTopicSheet);
+$('closeTopicsBtn').addEventListener('click', closeTopicSheet);
+topicScrimEl.addEventListener('click', closeTopicSheet);
+topicSearchEl.addEventListener('input', e => renderTopicGrid(e.target.value));
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closeTopicSheet(); });
+renderPopularChips();
 
 /* ======================================================================
    مرحله‌ی ۲: انداختن رمل
