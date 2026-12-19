@@ -1103,7 +1103,7 @@ img, svg{ -webkit-user-drag:none; user-drag:none; pointer-events:none; }
 
 <footer>
     <p style="margin:0;">&copy; ۲۰۲۵ نیت‌رمل — بر پایه‌ی دایره‌ی ابدح، تدوین: <strong>محمود خاوری</strong> (گروه آموزشی راقیون) · <a href="https://raqiyoun.github.io/ABDAH/" target="_blank" rel="noopener">دایره‌ی ابدح و منسوبات آن</a></p>
-    <p style="margin:4px 0 0;font-size:11px;opacity:.7;">نسخه <span class="app-ver">v18.9</span></p>
+    <p style="margin:4px 0 0;font-size:11px;opacity:.7;">نسخه <span class="app-ver">v19.2</span></p>
 </footer>
 
 <script src="abdah-ext.js"></script>
@@ -2270,6 +2270,17 @@ const illnessHouse6 = {
     }
 };
 
+/* تشخیص مزاجی/عنصری بیماری — عنصرِ شکلِ خانه‌ی ۶ ← خلط و مزاج و عضو و راه‌کار.
+   این نگاشت همان است که متن خانه‌ی ۶ می‌گوید (آتشی→صفرا/گرم، بادی→باد/خون،
+   آبی→بلغم/سرد، خاکی→سودا/سرد و خشک). راه‌کار بر پایه‌ی اصلِ «ضدِ مزاجِ غالب». */
+const illnessHumor = {
+    'آتشی': { humor: 'صفرا', mizaj: 'گرم و خشک', organ: 'سر، کبد، خون و صفرا', signs: 'تب و التهاب، سردرد گرم، فشار خون، سوزش، پرخاش و بی‌قراری', care: 'خنکی و آرامش و استراحت؛ مبرّدات و آب و میوه‌ی خنک؛ پرهیز از گرمی‌ها، هیجان، بی‌خوابی و کارِ پرهیاهو' },
+    'بادی': { humor: 'خون و باد', mizaj: 'گرم و تر', organ: 'قلب، سینه، شش و دست‌وپا', signs: 'باد و نفخ و ورم، سرفه و زکام بادی، تپش و خیالات', care: 'بیرون‌کردن باد و نفخ، گرم نگه‌داشتن بدن؛ پرهیز از بادخوردگی و خوراک نفّاخ؛ در ترس و خیال، دعا و آرام‌کردن دل' },
+    'آبی': { humor: 'بلغم', mizaj: 'سرد و تر', organ: 'معده و روده، سینه و مفاصل', signs: 'رطوبت و بلغم، زکام و سرماخوردگی، اسهال و سردی، درد مفاصل و کمر', care: 'گرمی و خشکی؛ خوراک گرم؛ پرهیز از سردی و رطوبت و آب و حمامِ سرد' },
+    'خاکی': { humor: 'سودا', mizaj: 'سرد و خشک', organ: 'استخوان، طحال، معده و اعصاب', signs: 'سودا و رماتیسم، درد استخوان و کمر، قبض و سنگینی، مالیخولیا و غم', care: 'گرمی و رطوبت؛ روغنِ مسکن و ماساژ و حرکتِ ملایم؛ پرهیز از سردی و خشکی و غم و تنهایی' }
+};
+const illnessSevere = ['قبض الخارج', 'عتبه الخارج', 'عقله', 'انکیس', 'نقی الخد', 'طریق'];
+const illnessSafe   = ['فرح', 'عتبه الداخل', 'قبض الداخل', 'جماعت', 'لحیان'];
 const ageTagText = age => age === 'child' ? 'از بدو تولد تا ۷ سالگی (خانه‌ی اول و ششم)' : '۷ سال به بالا';
 function currentAgeGroup(){ return state.sub.illness === 'child' ? 'child' : 'adult'; }
 
@@ -2994,6 +3005,59 @@ function interpIllness(age){
     if(age === 'child') illItems.push(it(`در منبع برای کودکان به خانه‌ی اول و ششم اشاره شده است؛ شکل خانه‌ی اول «${shapeOfHouse(1)}» است.`, [1]));
     res.sections.push(section('🩺', 'نوع و علت بیماری', illItems, { tag: 'رده‌ی سنی: ' + ageTagText(age) }));
 
+    /* ۱) تشخیص مزاجی/عنصری — از عنصرِ شکلِ خانه‌ی ۶ */
+    const el6 = elemOf(s6), hu = illnessHumor[el6];
+    const st6 = stateOfName(s6);
+    const el1 = elemOf(shapeOfHouse(1));
+    if(hu){
+        const mz = [];
+        mz.push(it(`خانه‌ی ۶ «${s6}» ${el6} است؛ پس بیماری از خلطِ <b>${hu.humor}</b> و مزاجِ <b>${hu.mizaj}</b> است.`, [6], 'info'));
+        mz.push(it(`عضو و جای غالب: ${hu.organ}.`, [6]));
+        mz.push(it(`نشانه‌ها: ${hu.signs}.`, [6]));
+        if(el1 === el6) mz.push(it(`مزاجِ خودِ بیمار (خانه‌ی ۱ «${shapeOfHouse(1)}») هم ${el1} است؛ بیماری با مزاجِ تن هم‌جنس و ریشه‌دار است.`, [1, 6], 'bad'));
+        else if(elemEnemy(el1, el6)) mz.push(it(`مزاجِ تن (خانه‌ی ۱) ${el1} و بیماری ${el6} است؛ کشمکشِ دو مزاج، بیماری را سخت‌تر می‌کند.`, [1, 6], 'bad'));
+        else mz.push(it(`مزاجِ تن (خانه‌ی ۱) ${el1} است و با بیماری ناسازگارِ شدید نیست؛ تحملش آسان‌تر است.`, [1, 6], 'good'));
+        res.sections.push(section('🌡️', 'مزاج و خلطِ بیماری', mz, { tag: 'طبعِ عنصری خانه‌ی ۶' }));
+    }
+
+    /* ۲) سیرِ بیماری — از حالتِ شکل */
+    const courseTxt = {
+        'داخل': ['بیماری درونی و پنهان است و در تن جا کرده؛ دیر رو می‌شود.', 'mid'],
+        'خارج': ['بیماری رو به بیرون و تخلیه است؛ نشانه‌ی رو به بهبود رفتن.', 'good'],
+        'ثابت': ['بیماری مزمن و ماندگار است و زود رها نمی‌کند.', 'bad'],
+        'منقلب': ['بیماری نوسانی و عودکننده است؛ خوب و بد می‌شود.', 'mid']
+    };
+    const course = [it(`شکلِ خانه‌ی ۶ «${s6}» ${st6} است: ${courseTxt[st6][0]}`, [6], courseTxt[st6][1])];
+    if(repIn(6, 1)) course.push(it('شکل ۶ در خانه‌ی ۱ (تن) تکرار کرده: بیماری در بدن جا خوش کرده.', [1, 6], 'bad'));
+    if(stateOfName(SH(16)) === 'خارج') course.push(it('عاقبت (۱۶) خارج است: بیماری سرانجام بیرون می‌رود و رفع می‌شود.', [16], 'good'));
+    res.sections.push(section('📈', 'سیر و دوره‌ی بیماری', course));
+
+    /* ۳) سبب: طبیعی، سحر/چشم‌زخم یا نفسانی */
+    const cause = [];
+    const bind = groupBindingSigns();
+    const hasSihr = bind.some(x => x.tone === 'bad' || x.tone === 'vbad');
+    if(['فرح', 'عتبه الداخل'].includes(s6)) cause.push(it('شکلِ خانه‌ی ۶ از فرح/عتبه‌الداخل است: سببِ نفسانی — ترس، عشق، وسواس و خیال؛ نه بیماریِ تنیِ خطرناک.', [6], 'mid'));
+    if(s6 === 'اجتماع' || s6 === 'انکیس') cause.push(it('اجتماع/انکیس در خانه‌ی ۶: نشانه‌ی ترس، جن‌زدگی یا سببِ غیرطبیعی هم هست؛ دعا و رجوع به طبیب هر دو.', [6], 'bad'));
+    cause.push(it(hasSihr ? 'نشانه‌ی <b>سحر یا چشم‌زخم</b> در بیماری هست (برای جزئیات موضوع «سحر» را ببینید).' : 'نشانه‌ی پررنگِ سحر و چشم‌زخم دیده نمی‌شود؛ سبب بیشتر طبیعی است.', [1, 4, 6, 7], hasSihr ? 'bad' : 'good'));
+    res.sections.push(section('🔎', 'سببِ بیماری', cause));
+
+    /* ۴) خطر و سنگینی */
+    const danger = [];
+    if(illnessSevere.includes(s6)) danger.push(it(`«${s6}» از شکل‌های سنگین و خطرناکِ بیماری است؛ باید جدی گرفت و نزد طبیبِ حاذق رفت.`, [6], 'bad'));
+    else if(illnessSafe.includes(s6)) danger.push(it(`«${s6}» از شکل‌های سبک و کم‌خطرِ بیماری است؛ ان‌شاءالله زود رفع می‌شود.`, [6], 'good'));
+    else danger.push(it(`«${s6}» میانه است؛ با پرهیز و درمان به‌زودی بهتر می‌شود.`, [6], 'mid'));
+    const cS = countShape(s6);
+    if(cS > 1) danger.push(it(`«${s6}» در ${fa(cS)} خانه تکرار شده؛ بیماری قوی‌تر و ریشه‌دارتر است.`, housesOfName(s6), 'bad'));
+    res.sections.push(section('⚠️', 'خطر و سنگینی', danger));
+
+    /* ۵) راه‌کار — اصلِ ضدِ مزاج + توصیه‌ی خودِ متنِ رمل */
+    if(hu){
+        const care = [it(`اصلِ درمان: چون مزاجِ بیماری ${hu.mizaj} است، درمان با <b>ضدِ آن</b> است — ${hu.care}.`, [6], 'good')];
+        care.push(it('توصیه‌ی تفصیلی و پرهیزِ همین شکل در بخشِ «نوع و علت بیماری» بالا آمده است.', [6], 'info'));
+        care.push(it('راه‌کار و داروی حدیثیِ طب اسلامی برای همین خلط و بیماری، پس از افزودنِ داده‌های سایتِ «گنجینه طب اسلامی» این‌جا نمایش داده می‌شود.', [6], 'info'));
+        res.sections.push(section('🌿', 'راه‌کار و درمان', care, { tag: 'طبِ مزاجی' }));
+    }
+
     /* پزشک — خانه‌ی دهم */
     const s10 = shapeOfHouse(10), doc = doctorInfo[s10];
     if(doc){
@@ -3169,26 +3233,47 @@ function interpMissing(){
 
 /* ======================== ۵) دزدی و گمشده‌ی مال ======================== */
 function interpTheft(kind){
-    const res = { verdicts: [], sections: [], book: [8] };
+    kind = kind || 'all';
+    const res = { verdicts: [], sections: [], book: [2, 4, 7] };
     const total = totalRamalPoints();
     const parity = castOutByTwo(total), twelve = castOutByTwelve(total), four = castOutToFour(total);
-    const calc = [it(`مجموع نقطه‌های کل رمل: <span class="matlub-emph">${fa(total)}</span> — طرح بر ۲: ${fa(parity)}، طرح بر ۱۲: ${fa(twelve)}، طرح بر ۴: ${fa(four)}.`)];
-    if(kind === 'lost'){
-        res.verdicts.push(it(parity === 1 ? 'چون فرد ماند، گمشده <b>پیدا می‌شود</b>.' : 'چون زوج ماند، گمشده <b>پیدا نمی‌شود</b>.', [], parity === 1 ? 'good' : 'bad'));
-        res.verdicts.push(it(`جنس گمشده: ${pointsLostTypeInfo[four]}`, [], 'info'));
-        calc.push(it(`باقی‌مانده‌ی طرح بر ۴ عدد ${fa(four)} است؛ پس جنس گمشده ${pointsLostTypeInfo[four]}`));
-    } else {
-        res.verdicts.push(it(parity === 1 ? 'چون فرد ماند، <b>دزد مرد است</b>.' : 'چون زوج ماند، <b>دزد زن است</b>.', [], 'info'));
-        res.verdicts.push(it(`دزد کیست: ${pointsThiefInfo[twelve]}`, [], 'info'));
-        calc.push(it(`باقی‌مانده‌ی طرح بر ۱۲ عدد ${fa(twelve)} است؛ پس ${pointsThiefInfo[twelve]}`));
-        calc.push(it(parity === 1 ? 'برای گمشده: چون فرد ماند، پیدا می‌شود.' : 'برای گمشده: چون زوج ماند، پیدا نمی‌شود.', [], parity === 1 ? 'good' : 'bad'));
+    const showThief = kind === 'all' || kind === 'theft';
+    const showLost  = kind === 'all' || kind === 'lost';
+    const add = (ico, title, key, tag) => { const items = extItems(key); if(items && items.length) res.sections.push(section(ico, title, items, tag ? { tag } : {})); };
+
+    /* بالاترین حکم: دزدی شده یا گم‌شده؟ */
+    if(kind !== 'lost'){ const dec = extItems('theftDecide'); if(dec) res.verdicts.push(...dec); }
+
+    /* پیدا می‌شود؟ و جنس شیء — از روش شمارش نقطه‌ها */
+    res.verdicts.push(it(parity === 1 ? 'از شمار نقطه‌ها (طرح بر ۲): فرد ماند ← <b>پیدا می‌شود</b>.' : 'از شمار نقطه‌ها (طرح بر ۲): زوج ماند ← <b>به‌دشواری پیدا می‌شود</b>.', [], parity === 1 ? 'good' : 'mid'));
+    if(showLost) res.verdicts.push(it(`جنس شیء (طرح بر ۴ = ${fa(four)}): ${pointsLostTypeInfo[four]}`, [], 'info'));
+    if(showThief){
+        res.verdicts.push(it(parity === 1 ? 'از شمار نقطه‌ها: فرد ماند ← نشانه‌ی <b>مرد</b> بودنِ دزد.' : 'از شمار نقطه‌ها: زوج ماند ← نشانه‌ی <b>زن</b> بودنِ دزد.', [], 'info'));
+        res.verdicts.push(it(`نسبتِ دزد با سائل (طرح بر ۱۲ = ${fa(twelve)}): ${pointsThiefInfo[twelve]}`, [twelve], 'info'));
     }
+
+    /* بخش‌های دزد و مال (از داده‌های باب سرقت) */
+    if(showThief){
+        add('🕵️', 'دزد کیست؟ زن، مرد یا کودک؟ چه‌کاره؟', 'thiefWho');
+        add('🧍', 'مشخصات و قیافه‌ی دزد', 'thiefLook');
+        add('🧭', 'مال کجاست و دزد کدام سمت برد؟', 'thiefWhere');
+        add('🏛️', 'روش چهار وتد در دزدی', 'watadTheft', 'خانه‌های ۱، ۴، ۷، ۱۰ و عاقبت ۱۶');
+    }
+    if(showLost){
+        add('🔮', 'شیء گم‌شده پیدا می‌شود؟', 'lost');
+        add('🗺️', 'شیء گم‌شده کجاست؟', 'lostWhere');
+    }
+
+    /* روش عددی: شمارش نقطه‌ها و طرح */
+    const calc = [it(`مجموع نقطه‌های کل رمل: <span class="matlub-emph">${fa(total)}</span> — طرح بر ۲: ${fa(parity)} (${parity === 1 ? 'فرد' : 'زوج'})، طرح بر ۱۲: ${fa(twelve)}، طرح بر ۴: ${fa(four)}.`)];
+    calc.push(it(`طرح بر ۱۲ عدد ${fa(twelve)} ← نسبتِ دزد: ${pointsThiefInfo[twelve]}`, [twelve]));
+    calc.push(it(`طرح بر ۴ عدد ${fa(four)} ← جنس شیء: ${pointsLostTypeInfo[four]}`));
     res.sections.push(section('🔢', 'شمارش نقطه‌ها و طرح', calc));
     return res;
 }
 
 /* ======================== ۶) در فکر طرف چیست ======================== */
-function interpMind(){
+function interpMind(kind){
     const res = { verdicts: [], sections: [], book: [1] };
     const total = totalRamalPoints(), twelve = castOutByTwelve(total);
     res.verdicts.push(it(`در فکر طرف: ${pointsMindInfo[twelve]}`, [], 'info'));
@@ -3196,6 +3281,13 @@ function interpMind(){
         it(`مجموع نقطه‌های کل رمل ${fa(total)} است؛ با کاستن پیاپی ۱۲ تا، عدد <b>${fa(twelve)}</b> می‌ماند.`),
         it(`عدد ${fa(twelve)} یعنی خانه‌ی ${ordinalFa[twelve - 1]} و ${pointsMindInfo[twelve]}`, [twelve])
     ]));
+    if(kind === 'both'){
+        res.sections.push(section('🧠', 'در فکرِ هر دو طرف', [
+            mindOfSide(1, 'طرفی که نیت کرده'),
+            mindOfSide(7, 'طرف مقابل'),
+            it(`ضمیرِ پنهانِ کسی که رمل انداخته (طرح بر ۱۲ = ${fa(twelve)}): ${pointsMindInfo[twelve]}`, [twelve], 'info')
+        ], { tag: 'خانه‌ی ۱ و خانه‌ی ۷' }));
+    }
     return res;
 }
 
@@ -3228,6 +3320,88 @@ function interpMarriage(){
     const t12 = SH(12);
     if(fortuneOfName(t12) === 'نحس' || isClosed(t12)) comp.push(it(`مثلث ازدواج (خانه‌ی ۱۲) «${t12}»: خوب نیست.`, [12], 'bad'));
     res.sections.push(section('⚖️', 'سازگاری و آینده', comp));
+    return res;
+}
+
+/* ---------- علت اختلاف و مشکلات میان زن و شوهر (عقدکرده) ----------
+   خانه‌ی ۱ = طرفی که نیت کرده، خانه‌ی ۷ = طرف مقابل. علت‌ها از causeScan و
+   جدول causeByHouse.marriage؛ سحر از groupBindingSigns؛ در فکرِ هرکدام از
+   شکل خانه و نشانه‌ی شکل و ضمیر؛ سرِ دعوا از دسته‌بندی خانه‌ی علت. */
+const coldShapeText = {
+    'انکیس': 'کدورت، رنجش و دلخوری کهنه',
+    'عقله': 'بی‌میلی و سرد شدن و گره',
+    'قبض الداخل': 'بی‌میلی و دل‌سردی',
+    'جماعت': 'سردی و بسته شدن رابطه',
+    'اجتماع': 'دمغی و بسته شدن دل',
+    'نقی الخد': 'دلگیری و جنگ سرد و قهر'
+};
+const disputeBucket = { 2: 'شیء', 4: 'شیء', 8: 'شیء', 3: 'آدم', 5: 'آدم', 11: 'آدم', 12: 'آدم', 9: 'اختلاف‌نظر', 1: 'اختلاف‌نظر', 10: 'آدم', 6: 'سحر/حسد' };
+const disputeLabel = { 'شیء': 'سرِ مال و خرج و خانه (شیء)', 'آدم': 'سرِ دخالت یا دل‌بستگی به یک «آدم» (شخص سوم)', 'اختلاف‌نظر': 'سرِ اختلافِ فکر و سلیقه و رفتار', 'سحر/حسد': 'از سحر، چشم‌زخم یا حسد' };
+function mindOfSide(n, label){
+    const sh = SH(n), f = fortuneOfName(sh), st = stateOfName(sh);
+    const stTxt = st === 'داخل' ? 'دلش گرم و پایِ رابطه است' : st === 'خارج' ? 'فکر و دلش بیرون رفته و دل‌زده است' : st === 'ثابت' ? 'بلاتکلیف و در حال توقف است' : 'دمدمی و دودل است';
+    let extra = '';
+    const k = kindOfShape(sh);
+    if(coldShapeText[sh]) extra = `؛ نشانه‌ی ${coldShapeText[sh]}`;
+    else if(k === 'conflict') extra = '؛ تندی و میل به دعوا';
+    else if(k === 'fear') extra = '؛ ترس و نگرانی و غم';
+    return it(`${label} (خانه‌ی ${fa(n)}) «${sh}» ${f} و ${st}: ${stTxt}. در فکرش: ${eventOfName(sh)}${extra}.`, [n], st === 'داخل' && f !== 'نحس' ? 'good' : f === 'نحس' ? 'bad' : 'mid');
+}
+function interpMarriageTrouble(){
+    const res = { verdicts: [], sections: [], book: [7, 1, 6] };
+    const s1 = SH(1), s7 = SH(7), e1 = elemOf(s1), e7 = elemOf(s7);
+
+    /* حکم بالا: وضع رابطه */
+    const enemy = elemEnemy(e1, e7);
+    res.verdicts.push(it(`دو طرف: خانه‌ی ۱ «${s1}» (${e1}) و خانه‌ی ۷ «${s7}» (${e7}). طبعشان ${enemy ? '<b>دشمن است؛ ریشه‌ی ناسازگاری در خودِ مزاج دو نفر است</b>' : 'با هم دشمنی ندارد؛ اختلاف از بیرون یا موقتی است'}.`, [1, 7], enemy ? 'bad' : 'good'));
+
+    /* سرِ چه دعوا و از جانب چه کسی — از خانه‌های علت */
+    const rows = causeScan(7, 'marriage');
+    if(rows.length){
+        const top = rows[0];
+        const bucket = disputeBucket[top.n] || 'اختلاف‌نظر';
+        res.verdicts.push(it(`مهم‌ترین علت: <b>${causeByHouse.marriage[top.n]}</b> — یعنی بیشترِ دعوا ${disputeLabel[bucket]} است.`, [top.n], top.score >= 4 ? 'vbad' : 'bad'));
+        const buckets = {};
+        rows.forEach(r => { const b = disputeBucket[r.n] || 'اختلاف‌نظر'; (buckets[b] = buckets[b] || []).push(r.n); });
+        const bl = Object.keys(buckets).map(b => `${disputeLabel[b]} (خانه‌ی ${buckets[b].map(fa).join('، ')})`).join('؛ ');
+        res.verdicts.push(it(`دسته‌بندی ریشه‌ها: ${bl}.`, rows.map(r => r.n), 'info'));
+        res.sections.push(section('🧩', 'سرِ چه و از جانب چه کسی', causeItems(rows, 'marriage'), { tag: 'به ترتیب قوت' }));
+    } else {
+        res.verdicts.push(it('خانه‌ی نحسی که با ازدواج پیوند داشته باشد پیدا نشد؛ اختلاف سطحی و گذراست.', [7], 'good'));
+    }
+
+    /* سحر، چشم‌زخم یا طبیعی */
+    const bind = groupBindingSigns();
+    const hasSihr = bind.some(x => x.tone === 'bad' || x.tone === 'vbad');
+    res.verdicts.push(it(hasSihr ? 'نشانه‌ی <b>سحر یا بستگی یا چشم‌زخم</b> در کار هست (پایین را ببینید).' : 'نشانه‌ی پررنگِ سحر و بستگی دیده نمی‌شود؛ علت بیشتر طبیعی است.', [1, 4, 6, 7], hasSihr ? 'bad' : 'good'));
+    res.sections.push(section('🪬', 'سحر، چشم‌زخم یا طبیعی؟', bind));
+    if(hasSihr) res.sections.push(section('🔮', 'برای جزئیات سحر', [it('نوع و جای سحر، چند بار و دوست یا دشمن بودنِ سحرکننده را در موضوع «سحر و جادو» با همین رمل ببینید.', [], 'info')]));
+
+    /* دلخوری و سردی — خانه‌های ۱، ۷، ۸ */
+    const cold = [];
+    [[1, 'یک طرف'], [7, 'طرف دیگر'], [8, 'آینده‌ی رابطه']].forEach(([n, w]) => {
+        const sh = SH(n);
+        if(coldShapeText[sh]) cold.push(it(`${w} (خانه‌ی ${fa(n)}) «${sh}»: ${coldShapeText[sh]}.`, [n], 'bad'));
+    });
+    if(countShape('انکیس') >= 2) cold.push(it(`انکیس ${fa(countShape('انکیس'))} بار آمده: کدورت و رنجش کهنه و تکراری.`, housesOfName('انکیس'), 'bad'));
+    if(cold.length) res.sections.push(section('💔', 'دلخوری و سردی', cold));
+
+    /* در فکر هر دو طرف */
+    const total = totalRamalPoints(), twelve = castOutByTwelve(total);
+    const minds = [mindOfSide(1, 'طرفی که نیت کرده'), mindOfSide(7, 'طرف مقابل')];
+    const rule = marriageRules.filter(r => r.shapes.includes(s7)).map(r => r.text).join(' ');
+    if(rule) minds.push(it(`میل و خویِ طرف مقابل (خانه‌ی ۷): ${rule}`, [7], 'info'));
+    minds.push(it(`ضمیر و نیتِ پنهانِ کسی که رمل انداخته (طرح بر ۱۲ = ${fa(twelve)}): ${pointsMindInfo[twelve]}`, [twelve], 'info'));
+    res.sections.push(section('🧠', 'در فکرِ هر دو طرف چیست', minds, { tag: 'خانه‌ی ۱ و خانه‌ی ۷' }));
+
+    /* عاقبت و گشایش */
+    const end = [];
+    const s8 = SH(8); end.push(it(`آینده (خانه‌ی ۸) «${s8}» ${fortuneOfName(s8)}${repIn(7, 8) ? '؛ شکل ۷ این‌جا تکرار کرده: همین روال ادامه دارد' : ''}.`, [8], fortuneTone(fortuneOfName(s8))));
+    const s10 = SH(10); end.push(it(`عاقبت (خانه‌ی ۱۰) «${s10}» ${fortuneOfName(s10)} و ${stateOfName(s10)}${repIn(10, 3) ? '؛ در ۳ تکرار کرده: خویشان وساطت و آشتی می‌کنند' : ''}.`, [10], fortuneTone(fortuneOfName(s10))));
+    if(stateOfName(SH(15)) === 'داخل' && fortuneOfHouse(15) === 'سعد') end.push(it('قاضی (۱۵) سعد و داخل: جدایی دیده نمی‌شود؛ آشتی‌پذیر است.', [15], 'good'));
+    if(SH(15) === 'قبض الخارج') end.push(it('قبض‌الخارج در قاضی (۱۵): شکل جدایی و انفصال.', [15], 'bad'));
+    end.push(endItem());
+    res.sections.push(section('🕊️', 'عاقبت و گشایش', end));
     return res;
 }
 
@@ -4955,9 +5129,9 @@ const TOPICS = [
       kw: ['سحر', 'جادو', 'طلسم', 'نفرین', 'فحاشی', 'بخت بسته', 'بستگی'], run: () => interpSorcery() },
     { id: 'marriage', ico: '💍', title: 'ازدواج و همسر', desc: 'می‌شود یا نه، سازگاری، تأخیر، سن و حال زن', lesson: 'marriage',
       kw: ['ازدواج', 'عروسی', 'نامزد', 'همسر', 'شوهر', 'خواستگار', 'خواستگاری', 'طلاق', 'جدایی', 'بختم', 'بخت بسته', 'صیغه', 'ازدواج موقت', 'عقد دائم', 'مهریه', 'جهیزیه', 'نامزدی', 'بهم زدن', 'به‌هم زدن', 'کراش', 'دوست‌دختر', 'دوست دختر', 'دوست‌پسر', 'دوست پسر', 'رابطه‌ام', 'رابطه عاطفی', 'آشتی', 'برگرده پیشم', 'برمی‌گردد پیشم', 'پشیمون', 'پشیمان', 'جواب رد', 'جواب مثبت'],
-      subs: { label: 'نوع سؤال:', opts: [['will', 'ازدواج می‌شود یا نه؟'], ['delay', 'علت تأخیر ازدواج'], ['main', 'سازگاری، آینده و عاقبت'], ['two', 'دو همسر: کدام بیشتر دوست دارد'], ['age', 'زن جوان است یا پیر، دارا یا ندار']] },
-      pick: [['two', ['دو همسر', 'دو زن', 'هوو']], ['delay', ['تاخیر', 'تأخیر', 'دیر', 'بخت', 'بسته', 'علت']], ['main', ['سازگار', 'عاقبت', 'آینده', 'طلاق']], ['will', ['ازدواج', 'خواستگار', 'عقد']]],
-      run: s => s === 'age' ? extQuestion('zan', '👩', 'زن جوان است یا پیر') : s === 'two' ? interpTwoWives() : s === 'delay' ? interpMarriageDelay() : s === 'main' ? interpMarriage() : interpMarriageWill() },
+      subs: { label: 'نوع سؤال:', opts: [['will', 'ازدواج می‌شود یا نه؟'], ['delay', 'علت تأخیر ازدواج'], ['trouble', 'علت اختلاف و مشکلات زن و شوهر'], ['main', 'سازگاری، آینده و عاقبت'], ['two', 'دو همسر: کدام بیشتر دوست دارد'], ['age', 'زن جوان است یا پیر، دارا یا ندار']] },
+      pick: [['two', ['دو همسر', 'دو زن', 'هوو']], ['trouble', ['اختلاف', 'مشکل', 'نمی‌سازیم', 'نمیسازیم', 'دعوا', 'سرد', 'دلخور', 'مشکلات زن و شوهر', 'ناسازگار', 'طلاق']], ['delay', ['تاخیر', 'تأخیر', 'دیر', 'بخت', 'بسته']], ['main', ['سازگار', 'عاقبت', 'آینده']], ['will', ['خواستگار', 'عقد', 'بله']]],
+      run: s => s === 'age' ? extQuestion('zan', '👩', 'زن جوان است یا پیر') : s === 'two' ? interpTwoWives() : s === 'delay' ? interpMarriageDelay() : s === 'trouble' ? interpMarriageTrouble() : s === 'main' ? interpMarriage() : interpMarriageWill() },
     { id: 'child', ico: '👶', title: 'فرزند و بارداری', desc: 'بچه‌دار شدن، شمار، وضع حمل، دختر یا پسر', lesson: 'child',
       kw: ['فرزند', 'بچه', 'حاملگی', 'باردار', 'حامله', 'زایمان', 'بچه‌دار', 'آی‌وی‌اف', 'آیویاف', 'لقاح مصنوعی', 'میکرواینجکشن', 'نابارور', 'ناباروری', 'بچه‌دار نمیشم', 'سقط', 'سزارین', 'زایمان طبیعی', 'جنسیت بچه', 'دختره یا پسر', 'اسپرم', 'تخمک', 'فریز تخمک'], run: () => interpChild() },
     { id: 'job', ico: '💼', title: 'کار، شغل، تحصیل و امتحان', desc: 'وضع کار، استخدام، کسب‌وکار، تحصیل، مصاحبه و قبولی', lesson: 'job',
@@ -4970,10 +5144,11 @@ const TOPICS = [
       subs: { label: 'نوع سؤال:', opts: [['deal', 'معامله، سود و زیان، قرض'], ['invest', 'سرمایه‌گذاری: بورس، طلا، ارز'], ['tijarat', 'تجارت و خرید و فروش جنس'], ['buy', 'خرید ماشین'], ['sell', 'فروش ماشین']] },
       pick: [['buy', ['خرید ماشین', 'ماشین بخرم', 'خودرو بخرم']], ['sell', ['فروش ماشین', 'ماشین بفروشم', 'خودرو بفروشم']], ['invest', ['بورس', 'سهام', 'سهم', 'طلا', 'سکه', 'ارز', 'دلار', 'یورو', 'رمزارز', 'ارز دیجیتال', 'بیت‌کوین', 'بیتکوین', 'کریپتو', 'تتر', 'سرمایه‌گذاری', 'سرمایه گذاری', 'صندوق سرمایه']], ['tijarat', ['تجارت', 'جنس', 'بازار', 'مغازه']]],
       run: s => s === 'buy' || s === 'sell' ? interpCar(s) : s === 'invest' ? interpInvest() : s === 'tijarat' ? extQuestion('trade', '🧾', 'تجارت و خرید و فروش جنس') : interpTrade() },
-    { id: 'theft', ico: '🔑', title: 'دزدی و گم‌شده', desc: 'دزد کیست، مال پیدا می‌شود، جنس گم‌شده', lesson: 'theft',
-      kw: ['دزد', 'دزدی', 'سرقت', 'سارق', 'گم کرده', 'گم شده', 'کلاهبرداری', 'کلاه‌برداری', 'کلاه برداری', 'هک', 'هک شدن', 'فیشینگ', 'سرقت اینترنتی', 'کارت بانکی', 'حسابم خالی', 'رمز دزدیده', 'گوشیم دزدیده', 'موبایلم گم', 'کیف پولم', 'مدارکم گم', 'حیوان خانگی', 'سگم گم', 'گربه‌ام گم', 'حیوانم گم', 'پرنده‌ام'],
-      subs: { label: 'سؤال درباره‌ی:', opts: [['theft', 'دزدی'], ['lost', 'شیء گم‌شده']] },
-      run: s => s === 'lost' ? withExt(interpTheft('lost'), 'lost', '💍', 'پیدا شدن مال گم‌شده (طلا، انگشتر، پول)') : interpTheft(s || 'theft') },
+    { id: 'theft', ico: '🔑', title: 'دزدی و گم‌شده', desc: 'دزدی یا گم‌شده، دزد کیست و چه‌کاره، مشخصات و سمت، مال کجاست و پیدا می‌شود', lesson: 'theft',
+      kw: ['دزد', 'دزدی', 'سرقت', 'سارق', 'گم کرده', 'گم شده', 'گمشده', 'مسروق', 'مفقود', 'کلاهبرداری', 'کلاه‌برداری', 'کلاه برداری', 'هک', 'هک شدن', 'فیشینگ', 'سرقت اینترنتی', 'کارت بانکی', 'حسابم خالی', 'رمز دزدیده', 'گوشیم دزدیده', 'موبایلم گم', 'کیف پولم', 'مدارکم گم', 'حیوان خانگی', 'سگم گم', 'گربه‌ام گم', 'حیوانم گم', 'پرنده‌ام'],
+      subs: { label: 'سؤال درباره‌ی:', opts: [['all', 'گم‌شده یا دزدی — تفسیر کامل'], ['theft', 'دزدی: دزد کیست و مال کجاست'], ['lost', 'شیء گم‌شده: کجاست و پیدا می‌شود']] },
+      pick: [['lost', ['گم کرده', 'گم شده', 'گمشده', 'مفقود', 'جا گذاشته', 'پیدا']], ['theft', ['دزد', 'دزدی', 'سرقت', 'سارق', 'مسروق', 'برده']]],
+      run: s => interpTheft(s || 'all') },
     { id: 'missing', ico: '🧳', title: 'غایب، سفر و مهاجرت', desc: 'غایب کجاست و برمی‌گردد، سفر، ویزا و مهاجرت', lesson: 'missing',
       kw: ['گمشده', 'غایب', 'غائب', 'فراری', 'گریخت', 'فرار', 'خبر ندارم', 'سفر', 'مسافرت', 'مهاجرت', 'ویزا', 'ویزای', 'اقامت', 'گرین کارت', 'گرین‌کارت', 'سفارت', 'پاسپورت', 'گذرنامه', 'پناهندگی', 'اپلای', 'پذیرش دانشگاه خارج', 'بلیط', 'پرواز', 'تور', 'کنسل پرواز', 'ریجکت ویزا', 'وقت سفارت'],
       subs: { label: 'نوع سؤال:', opts: [['missing', 'غایب و فراری: کجاست، برمی‌گردد'], ['migrate', 'مهاجرت، ویزا و اقامت'], ['go', 'سفر و تفریح'], ['stay', 'سفر بروم یا بمانم']] },
@@ -4986,9 +5161,9 @@ const TOPICS = [
       run: s => s === 'property' ? interpProperty() : s === 'mhome' ? interpKin('mhome') : s === 'h4' ? interpHouseOnly(4) : extQuestion('place', '🏡', 'عوض کردن خانه و مکان') },
     { id: 'mind', ico: '🧠', title: 'طرف مقابل: فکر، نام، راستی', desc: 'در فکرش چیست، اسمش چند حرف است، راست می‌گوید؟', lesson: 'points',
       kw: ['در فکر', 'فکر می‌کند', 'فکرش', 'ضمیر', 'حروف اسم', 'اسمش', 'نامش', 'راست', 'دروغ', 'صادق', 'بلاکم کرده', 'بلاک کرده', 'سین زد', 'سین کرد', 'جوابمو نمیده', 'جوابم را نمی‌دهد', 'بهم فکر می‌کند', 'بهم فکر میکنه', 'دلش با منه', 'پیاممو خوند'],
-      subs: { label: 'سؤال:', opts: [['mind', 'در فکرش چیست'], ['name', 'اسمش چند حرف است'], ['news', 'خبرش راست است؟'], ['illness', 'بیماری‌اش راست است؟'], ['promise', 'وعده‌اش راست است؟']] },
-      pick: [['name', ['حروف اسم', 'اسمش', 'نامش']], ['promise', ['وعده', 'قول']], ['news', ['راست', 'دروغ', 'صادق']]],
-      run: s => s === 'name' ? interpName() : ['news', 'illness', 'promise'].includes(s) ? interpTruth(s) : interpMind() },
+      subs: { label: 'سؤال:', opts: [['mind', 'در فکرش چیست'], ['both', 'در فکرِ هر دو طرف'], ['name', 'اسمش چند حرف است'], ['news', 'خبرش راست است؟'], ['illness', 'بیماری‌اش راست است؟'], ['promise', 'وعده‌اش راست است؟']] },
+      pick: [['both', ['هر دو', 'دو طرف', 'جفتشان', 'دختر و پسر', 'زن و شوهر']], ['name', ['حروف اسم', 'اسمش', 'نامش']], ['promise', ['وعده', 'قول']], ['news', ['راست', 'دروغ', 'صادق']]],
+      run: s => s === 'name' ? interpName() : ['news', 'illness', 'promise'].includes(s) ? interpTruth(s) : interpMind(s === 'both' ? 'both' : '') },
     { id: 'rival', ico: '⚔️', title: 'دعوا، رقابت، محبت و گرفتاری', desc: 'کدام برنده است، کدام بیشتر دوست دارد، علت مشکلات', lesson: 'rival',
       kw: ['دعوا', 'رقیب', 'مسابقه', 'پیروز', 'شکایت', 'خصم', 'دوستم دارد', 'دوست دارد', 'محبت', 'علاقه', 'علت', 'این همه', 'چرا این', 'بدبیاری', 'بدشانسی', 'گره', 'گرفتاری', 'مشکلات زندگی', 'مشکلاتم', 'کارهایم بسته', 'کارم بسته', 'بسته است', 'نحسی', 'پیشرفت نمی', 'چرا کار', 'دعوا و', 'بیماری و', 'اختلاف و', 'جنگ', 'کراش', 'رقیب عشقی', 'مسابقه', 'قرعه‌کشی', 'لاتاری', 'شرط‌بندی', 'انتخابات', 'رأی آوردن', 'کاندید', 'چشم زخم', 'چشم خوردم', 'چشم‌خوردگی', 'انرژی منفی', 'نظر بد', 'بستن کارم', 'گره در کارم', 'چرا هیچی درست نمیشه', 'چرا زندگیم', 'دادگاه', 'شکایت', 'وکیل', 'پرونده', 'دعوی حقوقی', 'چک برگشتی', 'سفته', 'حکم دادگاه', 'دادسرا', 'حضانت', 'طلبم را پس می‌گیرم'],
       subs: { label: 'سؤال:', opts: [['fight', 'رقابت و دعوا: کدام برنده است'], ['love', 'کدام بیشتر دوست دارد'], ['me', 'علت گرفتاری در خودم'], ['person', 'گرفتاری در شخص دیگر'], ['home', 'گرفتاری در خانه']] },
