@@ -92,6 +92,18 @@
     --shadow-1:0 1px 0 rgba(0,0,0,.35); --shadow-2:0 8px 28px rgba(0,0,0,.5);
     color-scheme:dark;
 }
+/* قالب دوم — تمِ رویالِ شب: زمردی و طلایی روی زمینهٔ زغالیِ گرم */
+:root[data-theme="t2"]{
+    --bg:#0c1512; --bg-2:#0f1a16; --surface:#13211c; --surface-2:#1a2a24;
+    --line:#274036; --line-2:#1f332b; --ink:#f0ece0; --ink-2:#c3cabf; --muted:#8aa094;
+    --brand:#e9c46a; --brand-2:#f3d487; --gold:#e3b75a; --gold-2:#f0cf86; --gold-soft:#2a2516;
+    --good:#55cf96; --good-soft:#123025; --bad:#f28a6b; --bad-soft:#35201a;
+    --mid:#ecc565; --mid-soft:#2d2714; --info:#64c9c0; --info-soft:#123230;
+    --zamir:#64c9c0; --hokm:#e89a4a; --fire:#f0683c; --air:#e0a93a; --water:#49c2d9; --earth:#c69a5a;
+    --c-general:#7fe0cf; --c-marriage:#f59ac0; --c-child:#edc879; --c-family:#5fd8c6; --c-job:#74c9e0; --c-trade:#6fd19a; --c-home:#58d9c8; --c-find:#b9a9f0; --c-health:#6fd4a6; --c-fight:#f2a074; --c-luck:#ecc565; --c-daniel:#dcc182; --c-shajare:#8fd472;
+    --shadow-1:0 1px 0 rgba(0,0,0,.4); --shadow-2:0 10px 34px rgba(0,0,0,.6);
+    color-scheme:dark;
+}
 
 *{ box-sizing:border-box; }
 html{ scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
@@ -209,7 +221,7 @@ textarea:focus, input:focus, select:focus{ outline:2px solid var(--gold); outlin
     padding:18px 20px 16px; margin-bottom:16px; box-shadow:none;
 }
 .bism-line{ position:relative; font-family:'Amiri',serif; font-size:23px; color:var(--gold); margin:0 0 5px; font-weight:700; }
-.ayah-line{ position:relative; font-family:'Amiri',serif; font-size:15px; line-height:2; color:var(--ink-2); margin:0 auto; max-width:760px; }
+.ayah-line{ position:relative; font-family:'Amiri',serif; font-size:18px; line-height:2.15; color:var(--ink-2); margin:0 auto; max-width:760px; }
 .ayah-line::before{ content:'﴿ '; color:var(--gold); }
 .ayah-line::after{ content:' ﴾'; color:var(--gold); }
 
@@ -277,7 +289,7 @@ textarea:focus, input:focus, select:focus{ outline:2px solid var(--gold); outlin
 .topic-sheet{ position:fixed; left:0; right:0; bottom:0; z-index:1001; max-width:600px; margin:0 auto;
     background:var(--surface); border-radius:24px 24px 0 0; box-shadow:var(--shadow-2);
     transform:translateY(103%); transition:transform .32s cubic-bezier(.33,1,.68,1);
-    max-height:88vh; display:flex; flex-direction:column; }
+    height:85vh; max-height:85vh; display:flex; flex-direction:column; }
 .topic-sheet.show{ transform:translateY(0); }
 .sheet-grip{ width:40px; height:4px; border-radius:99px; background:var(--line); margin:10px auto 2px; flex:none; }
 .sheet-head{ display:flex; align-items:center; gap:10px; padding:6px 18px 12px; border-bottom:1px solid var(--line-2); flex:none; }
@@ -287,7 +299,7 @@ textarea:focus, input:focus, select:focus{ outline:2px solid var(--gold); outlin
 .sheet-search{ position:relative; padding:12px 18px 6px; flex:none; }
 .sheet-search .ss-ico{ position:absolute; top:50%; transform:translateY(-50%); right:30px; font-size:15px; opacity:.6; pointer-events:none; }
 .sheet-search input{ padding-right:42px; }
-.sheet-scroll{ overflow-y:auto; padding:8px 18px calc(24px + env(safe-area-inset-bottom)); -webkit-overflow-scrolling:touch; }
+.sheet-scroll{ flex:1; min-height:0; overflow-y:auto; padding:8px 18px calc(40px + env(safe-area-inset-bottom)); -webkit-overflow-scrolling:touch; overscroll-behavior:contain; }
 .sheet-scroll .topic-cat:first-child{ margin-top:4px; }
 body.sheet-open{ overflow:hidden; }
 
@@ -1180,7 +1192,7 @@ img, svg{ -webkit-user-drag:none; user-drag:none; pointer-events:none; }
 
 <footer>
     <p style="margin:0;">&copy; ۲۰۲۵ نیت‌رمل — بر پایه‌ی دایره‌ی ابدح، تدوین: <strong>محمود خاوری</strong> (گروه آموزشی راقیون) · <a href="https://raqiyoun.github.io/ABDAH/" target="_blank" rel="noopener">دایره‌ی ابدح و منسوبات آن</a></p>
-    <p style="margin:4px 0 0;font-size:11px;opacity:.7;">نسخه <span class="app-ver">v19.5</span></p>
+    <p style="margin:4px 0 0;font-size:11px;opacity:.7;">نسخه <span class="app-ver">v19.7</span></p>
 </footer>
 
 <script src="abdah-ext.js"></script>
@@ -5386,12 +5398,23 @@ function effectiveTheme(){
     if(t) return t;
     return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 }
+const THEME_CYCLE = ['light', 'dark', 't2'];
+const THEME_ICON = { light: '◐', dark: '🌙', t2: '✦' };
+const THEME_NAME = { light: 'روشن', dark: 'تاریک', t2: 'قالب دوم' };
+function applyThemeIcon(){
+    const cur = document.documentElement.getAttribute('data-theme') || effectiveTheme();
+    const btn = $('themeBtn');
+    if(btn){ btn.textContent = THEME_ICON[cur] || '◐'; btn.title = 'پوسته: ' + (THEME_NAME[cur] || 'روشن') + ' (برای تغییر بزنید)'; }
+}
 $('themeBtn').addEventListener('click', () => {
-    const next = effectiveTheme() === 'dark' ? 'light' : 'dark';
+    const cur = document.documentElement.getAttribute('data-theme') || effectiveTheme();
+    const next = THEME_CYCLE[(THEME_CYCLE.indexOf(cur) + 1) % THEME_CYCLE.length];
     document.documentElement.setAttribute('data-theme', next);
     try{ localStorage.setItem('nr.theme', next); }catch(e){}
+    applyThemeIcon();
     if(currentCast) redrawShieldLines();
 });
+applyThemeIcon();
 
 /* ---------- مسیر صفحه‌ها (#cast، #learn/…، #shapes، #history) ---------- */
 const VIEWS = ['cast', 'learn', 'shapes', 'history'];
@@ -5564,7 +5587,7 @@ function renderTopicGrid(filter){
         return `<div class="topic-cat" style="--cat:${col}"><div class="topic-cat-h"><span class="tch-ico" aria-hidden="true">${ch.ico}</span>${ch.label}</div>`
             + `<div class="topic-cat-grid">${items.map(intentCardHTML).join('')}</div></div>`;
     }).join('');
-    topicGridEl.innerHTML = html || `<p style="text-align:center;color:var(--muted);padding:26px 0">چیزی پیدا نشد.</p>`;
+    topicGridEl.innerHTML = html || `<p style="text-align:center;color:var(--muted);padding:26px 0">${window.t('چیزی پیدا نشد.')}</p>`;
 }
 topicGridEl.addEventListener('click', e => {
     const b = e.target.closest('.topic-card');
@@ -5654,8 +5677,8 @@ function updateSelTopic(){
     if(!state.topic){ selTopicEl.hidden = true; selTopicEl.innerHTML = ''; return; }
     const t = topicById(state.topic), sl = subLabel(t);
     selTopicEl.hidden = false;
-    selTopicEl.innerHTML = `<span>✓ موضوع: <b>${t.ico} ${t.title}${sl ? ' — ' + sl : ''}</b></span>`
-        + `<button type="button" class="st-clear" id="stClear">حذف و بازگشت به کلی</button>`;
+    selTopicEl.innerHTML = `<span>✓ ${window.t('موضوع:')} <b>${t.ico} ${window.t(t.title)}${sl ? ' — ' + window.t(sl) : ''}</b></span>`
+        + `<button type="button" class="st-clear" id="stClear">${window.t('حذف و بازگشت به کلی')}</button>`;
     $('stClear').onclick = clearTopic;
 }
 popularChipsEl.addEventListener('click', e => {
@@ -5682,6 +5705,8 @@ topicScrimEl.addEventListener('click', closeTopicSheet);
 topicSearchEl.addEventListener('input', e => renderTopicGrid(e.target.value));
 document.addEventListener('keydown', e => { if(e.key === 'Escape') closeTopicSheet(); });
 renderPopularChips();
+/* کشو و اسکریم را به بدنه منتقل کن تا position:fixed زیر انیمیشنِ .view نشکند */
+try{ document.body.appendChild(topicScrimEl); document.body.appendChild(topicSheetEl); }catch(e){}
 
 /* ======================================================================
    مرحله‌ی ۲: انداختن رمل
